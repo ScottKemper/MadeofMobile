@@ -1,9 +1,11 @@
 MADE OF MOBILE - website (static site on Render)
 
 PAGES
-  /          The Mobile Collection passport (eight stop coasters + skyline reward)
-  /shop/     The City Collection in birch and slate, with Square checkout
-  /custom/   Custom orders: request form + Square deposit
+  /          Sends visitors straight to /shop/
+  /shop/     City and Christmas collections in birch and slate, with Square checkout
+  /custom/   Custom orders: request form, photo previews + Square deposit
+  /passport/ The coaster passport, parked for later: not linked from the site and
+             hidden from search engines. To bring it back, link it from the menus.
 
 DEPLOY ON RENDER (Static Site)
   Build Command: (blank)    Publish Directory: .

@@ -1,4 +1,4 @@
-/* Shared look for /shop and /custom. Same palette and type as the passport page. */
+/* Shared look for /shop and /custom. Brand palette and type. */
 :root {
   --ground: #17191C; --panel: #1F2125; --panel-2: #2A2C30;
   --line: #33363B; --line-2: #4A4D52;
@@ -80,7 +80,7 @@ p { margin: 0; }
 .swatch.brown { background: #4F3122; }
 
 /* A coaster: the art face, set in a printed ring (birch) or bare (slate). */
-:root { --ring-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .91 0 0 0 0 .96 16 0 0 0 -10.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+:root { --ring-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .7 0 0 0 0 .72 14 0 0 0 -10.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
         --ring-fuzz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
 .coaster { position: relative; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 12px 26px rgba(0,0,0,.5); }
 .coaster.ringed { padding: 0; }

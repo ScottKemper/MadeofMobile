@@ -87,7 +87,6 @@
 
   .band { margin-top: 48px; border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; }
   .band .btn { align-self: flex-start; }
-  .passport-note { margin-top: 18px; font-size: 14px; color: var(--muted); text-align: center; }
 
   dialog { border: 1px solid var(--line-2); border-radius: 20px; background: var(--panel); color: var(--ivory); padding: 0; width: min(460px, calc(100vw - 32px)); }
   dialog::backdrop { background: rgba(0,0,0,.6); }
@@ -103,9 +102,8 @@
 <div class="preview-bar" id="previewBar" hidden>Preview: Square checkout links aren’t connected yet.</div>
 
 <header class="top"><div class="wrap">
-  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <a class="wordmark" href="../shop/" id="brand">Made of Mobile</a>
   <nav class="nav" aria-label="Site">
-    <a href="../">Passport</a>
     <a href="./" aria-current="page">Shop</a>
     <a href="../custom/">Custom</a>
   </nav>
@@ -170,7 +168,6 @@
       <a class="btn btn-dark" href="../custom/">Start a custom order</a>
     </section>
 
-    <p class="passport-note">Looking for the eight stop coasters? Those are sold only at their stops. <a href="../">See the passport</a>.</p>
   </div>
 </main>
 
@@ -271,14 +268,14 @@ function renderDesigns() {
         ${c.seasonal ? `<span class="seasonal">${c.seasonal}</span>` : ""}
         <h2 id="h-${c.id}">${c.title}</h2>
         <p>${c.lede}</p>
-        ${avail ? "" : `<span class="col-note">${mats.map((m) => S.materials[m].name).join(" & ")} only. Switch to ${S.materials[mats[0]].name} above to add these.</span>`}
+        ${avail ? "" : `<span class="col-note">${mats.map((m) => S.materials[m].name).join(" & ")} only. Tapping one switches your order to ${S.materials[mats[0]].name.toLowerCase()}.</span>`}
       </div>
       <ul class="designs">${c.designs.map((d) => {
-        const ok = avail && d.materials.includes(mat);
+        const ok = d.materials.includes(showMat);       // birch-only designs stay tappable while slate is picked
         const n = picks.filter((p) => sameKind(p, d)).length;
         return `<li class="design${n ? " picked" : ""}${ok ? "" : " off"}">
           <button type="button" class="tap" ${ok ? `data-add="${d.id}"` : "disabled"} ${ok && full ? 'aria-disabled="true"' : ""}
-                  aria-label="${ok ? `Add ${d.name} in ${mat}${n ? `, ${n} picked` : ""}` : `${d.name} is not made in ${mat}`}">
+                  aria-label="${ok ? `Add ${d.name} in ${showMat}${n ? `, ${n} picked` : ""}` : `${d.name} is not available`}">
             ${coasterHTML(d, showMat, ring)}<span class="badge" aria-hidden="true">${n}</span>
           </button>
           <span class="design-name">${d.name}</span>
@@ -329,10 +326,19 @@ $("holderSeg").addEventListener("click", (e) => { const b = e.target.closest("[d
 $("ringSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-ring]"); if (b) { ring = b.dataset.ring; render(); } });
 $("collections").addEventListener("click", (e) => {
   const b = e.target.closest("[data-add]"); if (!b) return;
+  let switched = "";
+  const dm = design(b.dataset.add).materials;
+  if (!dm.includes(mat)) {                         // e.g. a Christmas (birch-only) design tapped while slate is picked
+    if (cap() > 1 && picks.length >= cap()) return;
+    mat = dm[0];
+    picks = picks.filter((p) => design(p.id).materials.includes(mat)).map((p) => ({ ...p, mat, ring: hasRing(mat) ? (p.ring || ring) : null }));
+    switched = `Switched your order to ${S.materials[mat].name.toLowerCase()}: ${design(b.dataset.add).name} is ${S.materials[mat].name.toLowerCase()} only.`;
+  }
   const pick = { id: b.dataset.add, mat, ring: hasRing(mat) ? ring : null };
   if (cap() === 1) picks = [pick];                 // single: tap another design to swap
   else if (picks.length < cap()) picks.push(pick); else return;
   render();
+  if (switched) $("gridNote").textContent = switched;
 });
 $("pickList").addEventListener("click", (e) => {
   const b = e.target.closest("[data-remove]"); if (!b) return;
