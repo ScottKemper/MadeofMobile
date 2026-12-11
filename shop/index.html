@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop · Mobile, Alabama coasters in birch and slate</title>
+<meta name="description" content="Laser-engraved Mobile, Alabama coasters in birch and slate: the City Collection and the Christmas Collection. Singles and four-packs with a plain or MOBILE holder.">
+<meta name="theme-color" content="#17191C">
+<meta property="og:title" content="The City Collection · Made in Mobile">
+<meta property="og:description" content="Mobile Bay, the pelican, the live oak and more, engraved in birch and slate.">
+<link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .controls { display: flex; flex-direction: column; gap: 14px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9E2B25; box-shadow: 10px 0 0 #2F5D3A; margin-right: 20px; }
+  .seasonal { display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); background: var(--brass); padding: 5px 10px; border-radius: 12px; }
+  .opt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .opt-label { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-2); min-width: 64px; }
+  .spec { font-size: 13px; color: var(--muted); max-width: 560px; min-height: 2.6em; }
+
+  .packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pkg { text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--ivory); border-radius: 16px; padding: 14px 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; font: inherit; }
+  .pkg[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); background: #25231F; }
+  .pkg-name { font-weight: 700; font-size: 14px; }
+  .pkg-price { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--brass); }
+  .pkg-blurb { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  @media (max-width: 560px) {
+    .packages { grid-template-columns: 1fr; }
+    .pkg { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+    .pkg-blurb { grid-column: 1 / -1; }
+  }
+
+  .tap-hint { margin: 30px 0 0; color: var(--muted); font-size: 14px; }
+  .tap-hint strong { color: var(--ivory); }
+  .tap-hint .note { display: block; margin-top: 4px; color: var(--brass); font-weight: 600; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .jump a { display: inline-flex; align-items: center; color: var(--ivory); text-decoration: none; border: 1px solid var(--line-2); border-radius: 20px; padding: 9px 16px; font-size: 14px; font-weight: 600; }
+  .collection { margin-top: 26px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .collection + .collection { margin-top: 44px; }
+  .col-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .col-head p { color: var(--muted); max-width: 620px; }
+  .col-note { color: var(--brass); font-size: 13px; font-weight: 600; }
+  .collection.xmas { border-top: 0; margin-top: 44px; padding: 26px 18px 28px; border-radius: 22px; background:
+      radial-gradient(circle at 12% 0%, rgba(158,43,37,.22), transparent 45%), radial-gradient(circle at 95% 100%, rgba(47,93,58,.25), transparent 45%), var(--panel); border: 1px solid var(--line); }
+  .design.off .tap { opacity: .4; }
+  .designs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; }
+  .design { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .design .coaster { width: 100%; }
+  .design-name { font-weight: 600; font-size: 14px; }
+  .add { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--ivory); border-radius: 18px; padding: 8px 14px; font: 600 13px var(--body); cursor: pointer; min-height: 38px; }
+  .add:hover:not([disabled]) { border-color: var(--brass); }
+  .add[disabled] { opacity: .45; cursor: default; }
+  .badge { position: absolute; top: 6%; right: 6%; min-width: 30px; height: 30px; border-radius: 15px; background: var(--brass); color: var(--ink); font-weight: 700; font-size: 14px; display: none; align-items: center; justify-content: center; padding: 0 8px; border: 2px solid var(--ground); }
+  .design.picked .badge { display: flex; }
+  .unavailable { font-size: 12px; color: var(--muted-2); }
+  .tap { position: relative; width: 100%; max-width: 190px; padding: 0; border: 0; background: none; border-radius: 50%; cursor: pointer; transition: transform .12s; }
+  .tap:active:not([disabled]) { transform: scale(.96); }
+  .tap[aria-disabled="true"] { cursor: default; }
+  .tap[disabled] { opacity: .35; cursor: default; }
+  .design.picked .coaster { outline: 3px solid var(--brass); outline-offset: 3px; }
+  .pkg-alt { display: inline-block; margin-top: 4px; color: var(--muted-2); }
+
+  .picks { margin-top: 34px; display: flex; flex-direction: column; gap: 14px; }
+  .picks-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .pick-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick-list li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 18px; background: var(--panel-2); font-size: 13px; }
+  .pick-list .mat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .pick-list button { width: 26px; height: 26px; border-radius: 13px; border: 0; background: var(--line); color: var(--ivory); cursor: pointer; font-size: 15px; line-height: 1; }
+  .slot { padding: 6px 14px; border-radius: 18px; border: 1px dashed var(--line-2); color: var(--muted-2); font-size: 13px; }
+  .note { font-size: 13px; color: var(--muted); }
+
+  .checkout-bar { position: sticky; bottom: 0; z-index: 15; margin-top: 28px; background: rgba(23,25,28,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .checkout-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .total { display: flex; flex-direction: column; }
+  .total strong { font-family: var(--display); font-size: 20px; }
+  .total span { font-size: 12px; color: var(--muted); }
+  .checkout-bar .btn { flex: none; }
+
+  .materials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 48px; }
+  .materials .card { display: flex; gap: 16px; align-items: center; }
+  .materials .coaster { width: 84px; flex: none; }
+  .materials .stand-in { font-size: 9px !important; padding: 12% !important; }
+  @media (max-width: 640px) { .materials { grid-template-columns: 1fr; } }
+
+  .band { margin-top: 48px; border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .band .btn { align-self: flex-start; }
+  .passport-note { margin-top: 18px; font-size: 14px; color: var(--muted); text-align: center; }
+
+  dialog { border: 1px solid var(--line-2); border-radius: 20px; background: var(--panel); color: var(--ivory); padding: 0; width: min(460px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  .dlg { padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .dlg ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .dlg textarea { width: 100%; min-height: 128px; resize: vertical; border-radius: 12px; border: 1px solid var(--line-2); background: var(--ground); color: var(--ivory); padding: 12px; font: 14px/1.45 var(--body); }
+  .dlg .row { display: flex; gap: 10px; }
+  .dlg .row .btn { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="previewBar" hidden>Preview: Square checkout links aren’t connected yet.</div>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Passport</a>
+    <a href="./" aria-current="page">Shop</a>
+    <a href="../custom/">Custom</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="wrap">
+    <span class="eyebrow">Laser-engraved in Mobile, Alabama</span>
+    <h1>Mobile coasters in birch &amp; slate</h1>
+    <p class="lede">Pick a set, choose birch or slate, then tap designs from either collection below. Mix and match any designs in a set.</p>
+    <nav class="jump" aria-label="Collections"><a href="#city">City Collection</a><a href="#christmas"><span class="dot" aria-hidden="true"></span>Christmas Collection</a></nav>
+  </div></section>
+
+  <div class="wrap">
+    <section class="controls" aria-label="Choose a set and material">
+      <div class="packages" id="packages" role="group" aria-label="Set"></div>
+      <div class="opt-row">
+        <span class="opt-label">Material</span>
+        <div class="seg" role="group" aria-label="Material" id="matSeg">
+          <button type="button" data-mat="birch" aria-pressed="true">Birch</button>
+          <button type="button" data-mat="slate" aria-pressed="false">Slate</button>
+        </div>
+      </div>
+      <div class="opt-row" id="ringRow">
+        <span class="opt-label">Ring</span>
+        <div class="seg" role="group" aria-label="Ring color" id="ringSeg"></div>
+      </div>
+      <div class="opt-row" id="holderRow" hidden>
+        <span class="opt-label">Holder</span>
+        <div class="seg" role="group" aria-label="Holder" id="holderSeg"></div>
+      </div>
+      <p class="spec" id="spec"></p>
+    </section>
+
+    <p class="tap-hint"><strong>Tap a design to add it.</strong> For a four-pack, tap four designs, or one design four times. <span class="note" id="gridNote"></span></p>
+    <div id="collections"></div>
+
+    <section class="picks" aria-labelledby="picksTitle">
+      <div class="picks-head">
+        <h3 id="picksTitle">YOUR PICKS</h3>
+        <button class="btn-line btn" type="button" id="clearBtn" style="min-height:36px;padding:0 14px;font-size:13px">Clear</button>
+      </div>
+      <ul class="pick-list" id="pickList" aria-live="polite"></ul>
+    </section>
+  </div>
+
+  <div class="checkout-bar"><div class="wrap">
+    <div class="total"><strong id="total">$0.00</strong><span id="totalNote">Pick your designs</span></div>
+    <button class="btn btn-brass" type="button" id="checkoutBtn" disabled>Checkout with Square</button>
+  </div></div>
+
+  <div class="wrap">
+    <section class="materials" aria-label="Materials">
+      <div class="card"><div class="coaster ringed ring-black"><div class="face birch"><img src="../images/designs/heron-birch.webp" alt="Heron coaster in birch with a black sparkle ring" width="600" height="600" loading="lazy"></div></div><div><h3>BIRCH</h3><p class="note" id="birchSpec"></p></div></div>
+      <div class="card"><div class="coaster bare"><div class="face slate"><img src="../images/designs/heron-slate.webp" alt="Heron coaster in slate" width="600" height="600" loading="lazy"></div></div><div><h3>SLATE</h3><p class="note" id="slateSpec"></p></div></div>
+    </section>
+
+    <section class="band ivory-band" aria-labelledby="customTitle">
+      <span class="eyebrow">Made to order</span>
+      <h2 id="customTitle">Want your own design?</h2>
+      <p>Your church, your home, your logo or a favorite photo, engraved in slate or birch. Tell us what you have in mind and we’ll send a proof before anything is engraved.</p>
+      <a class="btn btn-dark" href="../custom/">Start a custom order</a>
+    </section>
+
+    <p class="passport-note">Looking for the eight stop coasters? Those are sold only at their stops. <a href="../">See the passport</a>.</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog" class="dlg">
+    <h3 id="dlgTitle">ALMOST THERE</h3>
+    <p id="dlgSummary" style="font-weight:600"></p>
+    <ol>
+      <li>Your picks are below. We’ll copy them for you.</li>
+      <li>On Square’s checkout page, paste them into <strong style="color:var(--ivory)">Your designs</strong>.</li>
+      <li>Pay securely with card, Apple Pay or Google Pay.</li>
+    </ol>
+    <label class="sr-only" for="picksText">Your picks</label>
+    <textarea id="picksText" readonly></textarea>
+    <p class="note" id="fulfill"></p>
+    <div class="row">
+      <button class="btn btn-line" value="cancel" type="submit">Back</button>
+      <button class="btn btn-brass" type="button" id="goBtn">Copy &amp; go to Square</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../assets/store-config.js"></script>
+<script>
+const S = window.STORE;
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + n.toFixed(2);
+const ALL = S.collections.flatMap((c) => c.designs.map((d) => ({ ...d, col: c.id })));
+let pkg = S.packages[0];
+let mat = "birch";
+let ring = Object.keys(S.rings)[0];
+let holder = Object.keys(S.holders)[0];
+let picks = [];                         // [{ id, mat, ring }]
+
+$("brand").textContent = S.brand;
+document.title = "Shop coasters · " + S.brand;
+$("birchSpec").textContent = S.materials.birch.spec + " Choose a " + Object.values(S.rings).map((r) => r.name.toLowerCase()).join(" or ") + " ring.";
+$("slateSpec").textContent = S.materials.slate.spec;
+$("fulfill").textContent = S.fulfillmentNote;
+if (!Object.values(S.square).some(Boolean)) $("previewBar").hidden = false;
+const start = new URLSearchParams(location.search).get("collection");
+if (start) addEventListener("load", () => document.getElementById(start)?.scrollIntoView());
+
+const hasRing = (m) => S.ringMaterials.includes(m);
+const cap = () => pkg.max || pkg.count;
+const H = () => (pkg.id === "fourPack" ? S.holders[holder] : null);
+const basePrice = (p, m) => p.prices ? p.prices[m][0] : p.price[m];
+const priceFor = () => pkg.prices ? pkg.prices[mat][Math.max(picks.length, 1) - 1] : pkg.price[mat];
+const linkFor = () => S.square[mat + (pkg.id === "single" ? "Single" + picks.length : "FourPack")];
+const pkgName = () => H() ? `Four-pack + ${H().name.toLowerCase().replace("mobile", "MOBILE")}` : pkg.name;
+const design = (id) => ALL.find((d) => d.id === id);
+const pickLabel = (p) => `${design(p.id).name} - ${p.mat}${p.ring ? ", " + S.rings[p.ring].name.toLowerCase() + " ring" : ""}`;
+const sameKind = (p, d) => p.id === d.id && p.mat === mat && (p.ring || null) === (hasRing(mat) ? ring : null);
+
+function coasterHTML(d, m, r) {
+  const ringed = hasRing(m);
+  return `<div class="coaster ${ringed ? "ringed ring-" + r : "bare"}"><div class="face ${m}">
+    <span class="stand-in" aria-hidden="true">${d.name}</span>
+    <img src="../images/designs/${d.id}-${m}.webp" alt="${d.name} coaster in ${m}${ringed ? " with a " + S.rings[r].name.toLowerCase() + " ring" : ""}"
+         loading="lazy" width="600" height="600" onerror="this.remove()">
+  </div></div>`;
+}
+
+function renderPackages() {
+  $("packages").innerHTML = S.packages.map((p) => `
+    <button type="button" class="pkg" data-pkg="${p.id}" aria-pressed="${p.id === pkg.id}">
+      <span class="pkg-name">${p.name}</span>
+      <span class="pkg-price">${money(basePrice(p, mat))}${p.max > 1 ? " ea" : ""}</span>
+      <span class="pkg-blurb">${p.blurb}${Object.keys(S.materials).length > 1 ? `<br><span class="pkg-alt">${Object.keys(S.materials)
+        .map((m) => `${S.materials[m].name} ${money(basePrice(p, m))}${p.max > 1 ? " ea" : ""}`).join(" · ")}</span>` : ""}</span>
+    </button>`).join("");
+}
+
+function renderOptions() {
+  document.querySelectorAll("[data-mat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mat === mat));
+  $("ringRow").hidden = !hasRing(mat);
+  $("ringSeg").innerHTML = Object.entries(S.rings).map(([k, r]) =>
+    `<button type="button" data-ring="${k}" aria-pressed="${k === ring}"><span class="swatch ${k}" aria-hidden="true"></span>${r.name}</button>`).join("");
+  $("spec").textContent = S.materials[mat].spec;
+  $("holderRow").hidden = pkg.id !== "fourPack";
+  $("holderSeg").innerHTML = Object.entries(S.holders).map(([k, h]) =>
+    `<button type="button" data-holder="${k}" aria-pressed="${k === holder}">${h.name}${h.price ? " · " + money(h.price) : ""}</button>`).join("");
+}
+
+function renderDesigns() {
+  const full = cap() > 1 && picks.length >= cap();
+  $("collections").innerHTML = S.collections.map((c) => {
+    const mats = c.materials || Object.keys(S.materials);
+    const avail = mats.includes(mat);
+    const showMat = avail ? mat : mats[0];          // e.g. Christmas stays shown in birch while slate is picked
+    return `<section class="collection${c.id === "christmas" ? " xmas" : ""}" id="${c.id}" aria-labelledby="h-${c.id}">
+      <div class="col-head">
+        ${c.seasonal ? `<span class="seasonal">${c.seasonal}</span>` : ""}
+        <h2 id="h-${c.id}">${c.title}</h2>
+        <p>${c.lede}</p>
+        ${avail ? "" : `<span class="col-note">${mats.map((m) => S.materials[m].name).join(" & ")} only. Switch to ${S.materials[mats[0]].name} above to add these.</span>`}
+      </div>
+      <ul class="designs">${c.designs.map((d) => {
+        const ok = avail && d.materials.includes(mat);
+        const n = picks.filter((p) => sameKind(p, d)).length;
+        return `<li class="design${n ? " picked" : ""}${ok ? "" : " off"}">
+          <button type="button" class="tap" ${ok ? `data-add="${d.id}"` : "disabled"} ${ok && full ? 'aria-disabled="true"' : ""}
+                  aria-label="${ok ? `Add ${d.name} in ${mat}${n ? `, ${n} picked` : ""}` : `${d.name} is not made in ${mat}`}">
+            ${coasterHTML(d, showMat, ring)}<span class="badge" aria-hidden="true">${n}</span>
+          </button>
+          <span class="design-name">${d.name}</span>
+        </li>`;
+      }).join("")}</ul>
+    </section>`;
+  }).join("");
+}
+
+function renderPicks() {
+  const items = picks.map((p, i) => `<li>${design(p.id).name} <span class="mat">${p.mat}${p.ring ? " · " + S.rings[p.ring].name : ""}</span>
+      <button type="button" data-remove="${i}" aria-label="Remove ${design(p.id).name}">×</button></li>`);
+  const slots = Math.max(0, (pkg.id === "single" ? 1 : pkg.count) - picks.length);
+  for (let i = 0; i < slots; i++) items.push(`<li class="slot">Empty</li>`);
+  $("pickList").innerHTML = items.join("");
+
+  const need = pkg.id === "single" ? 0 : pkg.count - picks.length;
+  const ready = picks.length > 0 && need === 0;
+  $("gridNote").textContent = pkg.id === "single"
+    ? (picks.length ? "Tap another design to swap it." : "")
+    : `${picks.length} of ${pkg.count} picked` + (picks.length >= cap() ? " · set is full" : "");
+  $("total").textContent = money(ready ? priceFor() : basePrice(pkg, mat));
+  $("totalNote").textContent = ready ? `${pkgName()} · ${picks.length} coaster${picks.length > 1 ? "s" : ""}`
+    : need > 0 && picks.length ? `Pick ${need} more` : "Pick your designs";
+  const btn = $("checkoutBtn");
+  btn.disabled = !ready || !linkFor();
+  btn.textContent = ready && !linkFor() ? "Checkout opens soon" : "Checkout with Square";
+}
+
+function render() { renderPackages(); renderOptions(); renderDesigns(); renderPicks(); }
+
+$("packages").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pkg]"); if (!b) return;
+  pkg = S.packages.find((p) => p.id === b.dataset.pkg);
+  picks = picks.slice(0, cap()); render();
+});
+$("matSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mat]"); if (!b || b.dataset.mat === mat) return;
+  mat = b.dataset.mat;
+  // One material per order: carry the picks over to the new material.
+  const before = picks.length;
+  picks = picks.filter((p) => design(p.id).materials.includes(mat))
+               .map((p) => ({ ...p, mat, ring: hasRing(mat) ? (p.ring || ring) : null }));
+  render();
+  if (picks.length < before) $("gridNote").textContent = `${before - picks.length} pick${before - picks.length > 1 ? "s" : ""} removed: not made in ${mat}.`;
+});
+$("holderSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-holder]"); if (b) { holder = b.dataset.holder; render(); } });
+$("ringSeg").addEventListener("click", (e) => { const b = e.target.closest("[data-ring]"); if (b) { ring = b.dataset.ring; render(); } });
+$("collections").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const pick = { id: b.dataset.add, mat, ring: hasRing(mat) ? ring : null };
+  if (cap() === 1) picks = [pick];                 // single: tap another design to swap
+  else if (picks.length < cap()) picks.push(pick); else return;
+  render();
+});
+$("pickList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-remove]"); if (!b) return;
+  picks.splice(+b.dataset.remove, 1); render();
+});
+$("clearBtn").addEventListener("click", () => { picks = []; render(); });
+
+const picksText = () => {
+  const counts = new Map();
+  picks.forEach((p) => { const k = pickLabel(p); counts.set(k, (counts.get(k) || 0) + 1); });
+  return `${pkgName()}, ${S.materials[mat].name.toLowerCase()} (${money(priceFor())}): ` +
+    [...counts].map(([k, n]) => n > 1 ? `${k} x${n}` : k).join("; ");
+};
+$("checkoutBtn").addEventListener("click", () => {
+  $("dlgSummary").textContent = `${pkgName()} · ${money(priceFor())}`;
+  $("picksText").value = picksText();
+  $("dlg").showModal();
+});
+$("goBtn").addEventListener("click", async () => {
+  const text = $("picksText").value;
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { $("picksText").select(); try { document.execCommand("copy"); } catch (_) {} }
+  window.location.href = linkFor();
+});
+
+render();
+</script>
+</body>
+</html>

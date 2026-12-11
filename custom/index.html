@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Custom orders · Engraved slate and birch, made in Mobile</title>
+<meta name="description" content="Custom laser-engraved slate and birch coasters, photo frames and business gifts, made in Mobile, Alabama. Request a quote and pay your deposit with Square.">
+<meta name="theme-color" content="#17191C">
+<meta property="og:title" content="Custom engraving · Made in Mobile">
+<meta property="og:description" content="Your photo, logo or landmark engraved in slate or birch.">
+<link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .notice { background: var(--brass); color: var(--ink); text-align: center; font-weight: 700; font-size: 14px; padding: 10px 16px; }
+  .options { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 640px) { .options { grid-template-columns: 1fr; } }
+  .option { display: flex; flex-direction: column; gap: 10px; }
+  .option-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .option-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--panel-2); color: var(--brass); flex: none; }
+  .price { font-size: 13px; font-weight: 700; color: var(--brass); white-space: nowrap; }
+  .option p { color: var(--muted); font-size: 14px; }
+  .option .btn { align-self: flex-start; min-height: 40px; font-size: 14px; padding: 0 16px; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .steps li { counter-increment: s; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #4A443B; }
+  .steps li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--brass-ink); }
+  .steps strong { color: var(--ink); }
+
+  section.block { margin-top: 44px; display: flex; flex-direction: column; gap: 16px; }
+  .band { border-radius: 22px; padding: 28px 22px; }
+
+  form { display: flex; flex-direction: column; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  label { font-size: 13px; font-weight: 600; }
+  .req { color: var(--brass); }
+  input, select, textarea { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--ground); color: var(--ivory); padding: 12px 14px; font: 16px var(--body); }
+  textarea { min-height: 120px; resize: vertical; }
+  input[type="file"] { padding: 10px; }
+  .hint { font-size: 12px; color: var(--muted-2); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 400; color: var(--muted); }
+  .check input { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; flex: none; accent-color: var(--brass); }
+  .status { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+  .status.err { color: #E7A08A; }
+  .done { display: none; flex-direction: column; gap: 14px; }
+  .done.on { display: flex; }
+  .hp { position: absolute; left: -5000px; }
+  .field-label { font-size: 13px; font-weight: 600; }
+  .file-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .add-photos { align-self: flex-start; cursor: pointer; }
+  .file-hidden:focus-visible + .add-photos { outline: 2px solid var(--brass); outline-offset: 3px; }
+  .preview { display: flex; flex-direction: column; gap: 14px; }
+  .preview[hidden] { display: none; }
+  .preview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .opt-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 24px; background: var(--ground); border: 1px solid var(--line); gap: 4px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: 600 13px var(--body); padding: 8px 14px; border-radius: 20px; cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; }
+  .seg button[aria-pressed="true"] { background: var(--ivory); color: var(--ink); }
+  .zoom { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .zoom input { flex: 1; min-height: 0; padding: 0; accent-color: var(--brass); }
+  .pv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 18px 14px; }
+  .pv-grid li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+  .pv-grid .coaster { width: 100%; max-width: 180px; }
+  .pv-grid .name { font-size: 12px; color: var(--muted-2); overflow-wrap: anywhere; max-width: 180px; }
+  .pv-grid .rm { border: 1px solid var(--line-2); background: transparent; color: var(--ivory); border-radius: 14px; padding: 4px 10px; font: 600 12px var(--body); cursor: pointer; }
+  .price-table-wrap { overflow-x: auto; }
+  .price-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .price-table th, .price-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
+  .price-table th { color: var(--muted-2); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .price-table td.num { font-variant-numeric: tabular-nums; }
+  .price-table td strong { color: var(--brass); }
+  .price-table th.num, .price-table td.num { text-align: right; }
+  .price-table tr.fee td { border-bottom: 0; background: rgba(201,162,116,.08); }
+  .price-table tr.fee strong { color: var(--brass); }
+  .example { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+  .ex-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ex-row.total { color: var(--ivory); font-weight: 700; border-top: 1px solid var(--line); padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="preview-bar" id="previewBar" hidden></div>
+<div class="notice" id="notice" hidden></div>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../">Passport</a>
+    <a href="../shop/">Shop</a>
+    <a href="./" aria-current="page">Custom</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="wrap">
+    <span class="eyebrow">Custom engraving · Made in Mobile</span>
+    <h1>Your photo, your logo, your landmark.</h1>
+    <p class="lede">We engrave custom pieces in dark natural slate and warm birch: one-of-a-kind gifts, keepsakes for your community, and branded sets for your business.</p>
+  </div></section>
+
+  <div class="wrap">
+    <ul class="options" id="options"></ul>
+
+    <section class="block" aria-labelledby="priceTitle">
+      <span class="eyebrow">Custom coaster pricing</span>
+      <h2 id="priceTitle">Coaster price + <span id="feeHead">$20</span> custom design fee</h2>
+      <p class="muted" id="feeText"></p>
+      <div class="price-table-wrap"><table class="price-table" id="priceTable"></table></div>
+      <div class="example card" id="example"></div>
+    </section>
+
+    <section class="block band ivory-band" aria-labelledby="howTitle">
+      <span class="eyebrow">How it works</span>
+      <h2 id="howTitle">From idea to engraved</h2>
+      <ol class="steps">
+        <li><strong>Tell us your idea</strong>Send the form below with your photo or artwork.</li>
+        <li><strong>Get your price</strong>We confirm the price from the table above and the timing for your piece.</li>
+        <li><strong>Pay your deposit</strong><span id="depositStep">Pay securely with Square to reserve your spot.</span></li>
+        <li><strong>Approve your proof</strong>You see a preview before anything is engraved.</li>
+      </ol>
+    </section>
+
+    <section class="block narrow" aria-labelledby="formTitle" id="order" style="margin-inline:auto">
+      <span class="eyebrow">Start here</span>
+      <h2 id="formTitle">Request a custom order</h2>
+
+      <form id="orderForm" novalidate>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="two">
+          <div class="field"><label for="name">Name <span class="req">*</span></label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="type">What would you like? <span class="req">*</span></label><select id="type" name="type" required></select></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="material">Material</label>
+            <select id="material" name="material"><option>Birch</option><option>Slate</option><option>Not sure, suggest one</option></select></div>
+          <div class="field"><label for="qty">How many?</label><input id="qty" name="quantity" type="number" min="1" value="1" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="date">Date you need it by</label><input id="date" name="needed_by" type="date"><span class="hint">Leave blank if there’s no deadline.</span></div>
+        <div class="field"><label for="details">Tell us about it <span class="req">*</span></label>
+          <textarea id="details" name="details" required placeholder="What’s the occasion? Any text to include, like names or a date?"></textarea></div>
+        <div class="field" id="fileField">
+          <span class="field-label">Photos or artwork <span class="hint">(add as many as you like)</span></span>
+          <input id="photo" name="photo" type="file" accept="image/*" multiple class="file-hidden">
+          <label for="photo" class="btn btn-line add-photos" id="addPhotos">+ Add photos</label>
+          <span class="hint" id="fileHint">The sharper the photo, the better the engraving. One image per design.</span>
+        </div>
+
+        <div class="preview card" id="preview" hidden>
+          <div class="preview-head">
+            <span class="eyebrow">Preview your coasters</span>
+            <span class="hint" id="previewCount"></span>
+          </div>
+          <div class="opt-row">
+            <div class="seg" role="group" aria-label="Preview material" id="pvMat">
+              <button type="button" data-pvmat="birch" aria-pressed="true">Birch</button>
+              <button type="button" data-pvmat="slate" aria-pressed="false">Slate</button>
+            </div>
+            <div class="seg" role="group" aria-label="Ring color" id="pvRing">
+              <button type="button" data-pvring="black" aria-pressed="true"><span class="swatch black" aria-hidden="true"></span>Black sparkle</button>
+              <button type="button" data-pvring="brown" aria-pressed="false"><span class="swatch brown" aria-hidden="true"></span>Dark brown</button>
+            </div>
+            <div class="seg" role="group" aria-label="Slate style" id="pvStyle" hidden>
+              <button type="button" data-pvstyle="line" aria-pressed="true">Line art / logo</button>
+              <button type="button" data-pvstyle="photo" aria-pressed="false">Photo</button>
+            </div>
+          </div>
+          <label class="zoom">Zoom <input type="range" id="pvZoom" min="100" max="250" value="100" aria-label="Zoom"></label>
+          <ul class="pv-grid" id="pvGrid"></ul>
+          <p class="hint">A quick simulation of the engraving. Before anything is engraved, we send you a real proof to approve.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="rights" name="photo_permission" value="yes">
+          <span>I took this photo or have permission to use it, and I own or may use any logo I send.</span></label>
+        <button class="btn btn-brass btn-block" type="submit" id="sendBtn">Send my request</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <div class="done card" id="done" tabindex="-1">
+        <span class="eyebrow">Request received</span>
+        <h3>THANK YOU! WE’LL BE IN TOUCH.</h3>
+        <p class="muted" id="doneText">We’ll reply by email with a quote, usually within two business days.</p>
+        <a class="btn btn-brass" id="depositBtn" href="#" hidden>Pay deposit with Square</a>
+        <p class="hint" id="depositHint" hidden>Wait for your quote first. At checkout, enter your deposit amount and put your name in “Order name or reference.”</p>
+      </div>
+    </section>
+
+    <section class="block narrow" style="margin-inline:auto;text-align:center" aria-label="Already have a quote">
+      <p class="muted">Already have a quote? <a href="#" id="depositLink">Pay your deposit with Square</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
+
+<script src="../assets/store-config.js"></script>
+<script>
+const S = window.STORE, C = S.custom;
+const $ = (id) => document.getElementById(id);
+const ICONS = {
+  "slate-photo": '<path d="M4 18l5-6 4 4 3-3 4 5"/><circle cx="12" cy="12" r="9"/><circle cx="15.5" cy="8.5" r="1.3"/>',
+  "birch-set":   '<circle cx="9" cy="10" r="6"/><circle cx="15" cy="14" r="6"/>',
+  "photo-frame": '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7.5" y="7.5" width="9" height="7"/><path d="M9 18h6"/>',
+  "business":    '<path d="M4 9h16v10H4z"/><path d="M9 9V6h6v3"/><path d="M4 13h16"/>'
+};
+
+document.title = "Custom orders · " + S.brand;
+$("brand").textContent = S.brand;
+if (C.notice) { $("notice").textContent = C.notice; $("notice").hidden = false; }
+$("depositStep").textContent = `A ${C.depositPercent}% deposit, paid securely with Square, reserves your spot.`;
+
+// Custom coaster pricing: regular price + design fee, once per design.
+const money = (n) => "$" + n.toFixed(2);
+const fee = C.designFee;
+$("feeHead").textContent = money(fee).replace(".00", "");
+$("feeText").textContent = `Pick the coasters, then add the custom design fee once for each design we create for you. A four-pack of one custom design pays it once; four different custom designs pay it four times.`;
+const single = S.packages.find((p) => p.id === "single"), four = S.packages.find((p) => p.id === "fourPack");
+const items = [];
+Object.keys(S.materials).forEach((m) => {
+  const name = S.materials[m].name;
+  items.push([`${name} coaster`, money(single.prices[m][0])]);
+  items.push([`${name} 4-pack + holder`, money(four.price[m])]);
+});
+$("priceTable").innerHTML = `<thead><tr><th>Item</th><th class="num">Price</th></tr></thead><tbody>` +
+  items.map(([n, p]) => `<tr><td>${n}</td><td class="num">${p}</td></tr>`).join("") +
+  `<tr class="fee"><td><strong>Custom design fee</strong><br><span class="hint">Once per custom design</span></td><td class="num"><strong>+${money(fee)}</strong></td></tr></tbody>`;
+const bp = four.price.birch;
+$("example").innerHTML = `<span class="eyebrow">Example order</span>
+  <div class="ex-row"><span>Birch 4-pack + holder</span><span>${money(bp)}</span></div>
+  <div class="ex-row"><span>Custom design fee × 1</span><span>${money(fee)}</span></div>
+  <div class="ex-row total"><span>Total</span><span>${money(bp + fee)}</span></div>`;
+
+$("options").innerHTML = C.options.map((o) => `
+  <li class="card option">
+    <div class="option-top">
+      <span class="option-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[o.id] || ICONS.business}</svg></span>
+      <span class="price">${o.price}</span>
+    </div>
+    <h3>${o.name.toUpperCase()}</h3>
+    <p>${o.text}</p>
+    <a class="btn btn-line" href="#order" data-choose="${o.id}">Request this</a>
+  </li>`).join("");
+$("type").innerHTML = C.options.map((o) => `<option value="${o.name}">${o.name}</option>`).join("") + `<option>Something else</option>`;
+$("options").addEventListener("click", (e) => {
+  const a = e.target.closest("[data-choose]"); if (!a) return;
+  const o = C.options.find((x) => x.id === a.dataset.choose);
+  $("type").value = o.name;
+  if (o.id === "slate-photo") $("material").value = "Slate";
+  if (o.id === "birch-set" || o.id === "photo-frame") $("material").value = "Birch";
+});
+
+// Deposit link
+const dep = S.square.customDeposit;
+if (dep) { $("depositLink").href = dep; $("depositBtn").href = dep; $("depositBtn").hidden = false; $("depositHint").hidden = false; }
+else { $("depositLink").closest("section").hidden = true; }
+
+// Sending mode: Formspree endpoint, or the customer's email app.
+const mailMode = !C.formEndpoint;
+const missing = [];
+if (!C.formEndpoint && !C.contactEmail) missing.push("the order form");
+if (!dep) missing.push("the Square deposit link");
+if (missing.length) { $("previewBar").textContent = `Preview: ${missing.join(" and ")} ${missing.length > 1 ? "aren’t" : "isn’t"} connected yet.`; $("previewBar").hidden = false; }
+if (mailMode) {
+  $("fileHint").textContent = "Pick your images to preview them here. Your email app then opens with your request filled in: attach the same images to that email before sending.";
+  $("sendBtn").textContent = "Continue in my email app";
+}
+
+$("orderForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const f = ev.target, st = $("status");
+  st.classList.remove("err");
+  const bad = ["name", "email", "details"].find((id) => !$(id).value.trim()) || (!$("email").checkValidity() && "email");
+  if (bad) { st.textContent = "Please fill in your name, a valid email and a few details."; st.classList.add("err"); $(bad).focus(); return; }
+  if (files.length && !$("rights").checked) { st.textContent = "Please confirm you have permission to use the photo or logo."; st.classList.add("err"); $("rights").focus(); return; }
+
+  if (mailMode) {
+    if (!C.contactEmail) { st.textContent = "Ordering opens soon. Please check back shortly."; return; }
+    const d = new FormData(f);
+    const names = files.map((f) => f.name);
+    const body = [...d.entries()].filter(([k, v]) => k !== "_gotcha" && !(v instanceof File)).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join("\n")
+      + (names.length ? `\nimages to attach: ${names.join(", ")}` : "");
+    location.href = `mailto:${C.contactEmail}?subject=${encodeURIComponent("Custom order request: " + $("type").value)}&body=${encodeURIComponent(body + "\n\n(Photos or artwork attached)")}`;
+    showDone("Your email app should have opened with your request. Attach your photo and press send, and we’ll reply with a quote.");
+    return;
+  }
+  $("sendBtn").disabled = true; st.textContent = "Sending…";
+  try {
+    const fd = new FormData(f); fd.delete("photo"); files.forEach((file) => fd.append("photo", file, file.name));
+    fd.append("preview_settings", `${pv.mat}${pv.mat === "birch" ? ", " + pv.ring + " ring" : ", " + (pv.style === "photo" ? "photo" : "line art") + " style"}, zoom ${pv.zoom}%`);
+    const r = await fetch(C.formEndpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error(r.status);
+    showDone();
+  } catch (e) {
+    st.textContent = "That didn’t go through. Check your connection and try again."; st.classList.add("err");
+    $("sendBtn").disabled = false;
+  }
+});
+
+// ---- Live coaster preview: each image rendered as an engraving on birch or slate.
+let files = [];
+const pv = { mat: "birch", ring: "black", zoom: 100, style: "line" };
+const sources = new Map();                       // File -> loaded <img>
+
+$("photo").addEventListener("change", async (e) => {
+  files = files.concat([...e.target.files].filter((f) => f.type.startsWith("image/")));
+  e.target.value = "";                           // allow picking more in another round
+  await Promise.all(files.filter((f) => !sources.has(f)).map((f) => new Promise((res) => {
+    const img = new Image(); img.onload = () => { sources.set(f, img); res(); }; img.onerror = res;
+    img.src = URL.createObjectURL(f);
+  })));
+  renderPreviews();
+});
+$("material").addEventListener("change", () => { const v = $("material").value.toLowerCase(); if (v === "birch" || v === "slate") { pv.mat = v; renderPreviews(); } });
+$("pvMat").addEventListener("click", (e) => { const b = e.target.closest("[data-pvmat]"); if (b) { pv.mat = b.dataset.pvmat; $("material").value = pv.mat === "birch" ? "Birch" : "Slate"; renderPreviews(); } });
+$("pvRing").addEventListener("click", (e) => { const b = e.target.closest("[data-pvring]"); if (b) { pv.ring = b.dataset.pvring; renderPreviews(); } });
+$("pvStyle").addEventListener("click", (e) => { const b = e.target.closest("[data-pvstyle]"); if (b) { pv.style = b.dataset.pvstyle; renderPreviews(); } });
+$("pvZoom").addEventListener("input", (e) => { pv.zoom = +e.target.value; renderPreviews(); });
+$("pvGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-rm]"); if (b) { files.splice(+b.dataset.rm, 1); renderPreviews(); } });
+
+function engrave(img, mat, zoom, style) {
+  const N = 360, c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d");
+  const s = Math.min(img.naturalWidth, img.naturalHeight) / (zoom / 100);   // centre crop, zoomable
+  x.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N), p = d.data;
+  // grey + contrast stretch, so the burn/frost uses its full range
+  let lo = 255, hi = 0; const g = new Float32Array(N * N);
+  for (let i = 0; i < N * N; i++) { const v = 0.3 * p[i * 4] + 0.59 * p[i * 4 + 1] + 0.11 * p[i * 4 + 2]; g[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+  const span = Math.max(1, hi - lo);
+  for (let i = 0; i < N * N; i++) {
+    const L = Math.pow((g[i] - lo) / span, 1.1);              // 0 = dark, 1 = light
+    const n = (Math.random() - 0.5) * 10;                      // a little grain, like a real burn
+    let r, gg, b;
+    if (mat === "birch") {                                      // dark areas burn brown into the wood
+      const k = (1 - L) * 0.9, wood = [229, 203, 154], burn = [70, 42, 22];
+      r = wood[0] + (burn[0] - wood[0]) * k; gg = wood[1] + (burn[1] - wood[1]) * k; b = wood[2] + (burn[2] - wood[2]) * k;
+    } else {   // slate: line art frosts its dark lines (white background stays bare stone); photo mode frosts the light areas
+      const k = style === "photo" ? L : 1 - L, stone = [36, 39, 43], frost = [232, 230, 224];
+      r = stone[0] + (frost[0] - stone[0]) * k; gg = stone[1] + (frost[1] - stone[1]) * k; b = stone[2] + (frost[2] - stone[2]) * k;
+    }
+    p[i * 4] = r + n; p[i * 4 + 1] = gg + n; p[i * 4 + 2] = b + n; p[i * 4 + 3] = 255;
+  }
+  x.putImageData(d, 0, 0);
+  return c.toDataURL("image/jpeg", 0.85);
+}
+
+function renderPreviews() {
+  $("preview").hidden = !files.length;
+  $("addPhotos").textContent = files.length ? `+ Add more photos (${files.length} added)` : "+ Add photos";
+  $("pvRing").hidden = pv.mat !== "birch";
+  $("pvStyle").hidden = pv.mat !== "slate";
+  document.querySelectorAll("[data-pvstyle]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pvstyle === pv.style));
+  document.querySelectorAll("[data-pvmat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pvmat === pv.mat));
+  document.querySelectorAll("[data-pvring]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pvring === pv.ring));
+  $("previewCount").textContent = `${files.length} image${files.length === 1 ? "" : "s"}`;
+  $("pvGrid").innerHTML = files.map((f, i) => {
+    const img = sources.get(f);
+    const src = img ? engrave(img, pv.mat, pv.zoom, pv.style) : "";
+    const ringed = pv.mat === "birch";
+    return `<li><div class="coaster ${ringed ? "ringed ring-" + pv.ring : "bare"}"><div class="face ${pv.mat}">${src ? `<img src="${src}" alt="Preview of ${f.name} on ${pv.mat}">` : ""}</div></div>
+      <span class="name">${f.name}</span><button type="button" class="rm" data-rm="${i}" aria-label="Remove ${f.name}">Remove</button></li>`;
+  }).join("");
+}
+
+function showDone(text) {
+  if (text) $("doneText").textContent = text;
+  $("orderForm").hidden = true;
+  $("done").classList.add("on");
+  $("done").focus();
+}
+</script>
+</body>
+</html>
