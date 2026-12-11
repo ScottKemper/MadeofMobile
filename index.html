@@ -53,7 +53,10 @@
   }
 
   .top { border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
-  .top .wrap { display: flex; justify-content: center; padding-block: 18px; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 14px; }
+  .nav { display: flex; gap: 4px; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 16px; }
+  .nav a[aria-current="page"] { color: var(--ink); background: var(--brass); }
   .wordmark { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.22em; color: var(--ivory); text-decoration: none; }
 
   .sponsors { background: var(--ivory); color: var(--ink); }
@@ -107,8 +110,7 @@
   .stop.got .stop-art img { filter: none; opacity: 1; }
   .check { position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; border-radius: 50%; background: var(--brass); border: 2px solid var(--panel); display: none; align-items: center; justify-content: center; }
   .stop.got .check { display: flex; }
-  .stop-name { font-size: 11px; line-height: 1.3; color: var(--muted-2); overflow-wrap: anywhere; }
-  .stop.got .stop-name { color: var(--ivory); font-weight: 600; }
+  .stop-name { font-size: 11px; line-height: 1.3; font-weight: 600; color: var(--ivory); overflow-wrap: anywhere; }
   .stop.just .stop-art { box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--brass); }
 
   .reward { display: flex; align-items: center; gap: 16px; padding: 18px 16px; border-radius: 14px; background: var(--panel-2); border: 1px dashed #6E5A3C; }
@@ -132,7 +134,10 @@
   .notice { font-size: 13px; color: var(--muted); margin: 0; }
   .notice:empty { display: none; }
 
-  .custom { margin-top: 28px; border-radius: 22px; background: var(--ivory); color: var(--ink); padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .shop-band { margin-top: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .shop-band .eyebrow { color: var(--brass); }
+  .shop-band p { margin: 0; color: var(--muted); line-height: 1.55; }
+  .custom { margin-top: 16px; border-radius: 22px; background: var(--ivory); color: var(--ink); padding: 28px 22px; display: flex; flex-direction: column; gap: 14px; }
   .custom .eyebrow { color: var(--brass-ink); }
   .custom p { margin: 0; color: #4A443B; line-height: 1.55; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -154,7 +159,10 @@
 
 <div class="preview-bar" id="previewBar" hidden><div class="wrap">Preview mode: stamps aren’t saved until the passport service is connected.</div></div>
 
-<header class="top"><div class="wrap"><a class="wordmark" href="./">THE MOBILE COLLECTION</a></div></header>
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="./">THE MOBILE COLLECTION</a>
+  <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Passport</a><a href="shop/">Shop</a><a href="custom/">Custom</a></nav>
+</div></header>
 
 <section class="sponsors" aria-label="Presented by"><div class="wrap">
   <span class="eyebrow">Presented by</span>
@@ -212,13 +220,21 @@
       </form>
     </section>
 
+    <section class="shop-band" aria-labelledby="shopTitle">
+      <span class="eyebrow">Shop online</span>
+      <h2 id="shopTitle">City &amp; Christmas Collections</h2>
+      <p>Gulf Coast designs in birch and slate: Mobile Bay, the heron, the shrimp boat, the magnolia and more, plus a birch Christmas collection for the season. Birch comes in a black-sparkle or dark-brown ring.</p>
+      <a class="btn btn-brass" href="shop/">Shop birch &amp; slate</a>
+      <a class="btn btn-line" href="shop/#christmas">Shop Christmas</a>
+    </section>
+
     <section class="custom" aria-labelledby="customTitle">
       <span class="eyebrow">For businesses &amp; events</span>
       <h2 id="customTitle">Put your brand on something people keep.</h2>
-      <p>Custom coasters, engraved desk pieces and live-screen gifts, made in Mobile for your team, your clients and your events.</p>
-      <ul class="chips"><li>Coaster sets</li><li>Client gifts</li><li>Screen displays</li><li>Awards</li></ul>
+      <p>Custom slate and birch coasters, engraved photo frames and gifts, made in Mobile for your family, your team, your clients and your events.</p>
+      <ul class="chips"><li>Slate photo coasters</li><li>Logo coaster sets</li><li>Photo frames</li><li>Client gifts</li></ul>
       <a class="btn btn-dark" id="customLink" href="#">
-        Explore custom goods
+        Start a custom order
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </section>
@@ -233,7 +249,7 @@
 <script>
 /* ===================== SETTINGS: edit these ===================== */
 const CONFIG = {
-  customGoodsUrl: "#",        // your custom goods page
+  customGoodsUrl: "custom/",  // custom orders page
   mapUrl: "#",                // map of all stops
   sponsors: [                 // logo: path to an image in /images, or "" to show the name
     { name: "Sponsor 1", url: "#", logo: "" },
