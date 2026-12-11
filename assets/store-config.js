@@ -11,7 +11,7 @@ window.STORE = {
      one-time "confirm" email from FormSubmit; click it and orders flow.
      Checkout works even if this is blank or an email fails: the customer
      always goes on to pay on Square.                                     */
-  email: "kempersw@gmail.com",
+  email: "",
 
   /* ---- Square Payment Links ------------------------------------------
      One link per price below ("Sell an item" or "Collect a payment" both

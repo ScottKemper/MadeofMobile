@@ -4,6 +4,7 @@ PAGES
   /          Sends visitors straight to /shop/
   /shop/     City and Christmas collections in birch and slate, with Square checkout
   /custom/   Custom orders: request form, photo previews + Square deposit
+  /contact/  Contact form: messages are emailed to "email" in store-config.js
   /passport/ The coaster passport, parked for later: not linked from the site and
              hidden from search engines. To bring it back, link it from the menus.
 
