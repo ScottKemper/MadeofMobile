@@ -5,20 +5,26 @@
 window.STORE = {
   brand: "Made of Mobile",            // name shown in the header of /shop and /custom
 
+  /* ---- Your email -----------------------------------------------------
+     Orders and custom requests are emailed here through FormSubmit
+     (formsubmit.co): free, no account. The very first order sends you a
+     one-time "confirm" email from FormSubmit; click it and orders flow.
+     Checkout works even if this is blank or an email fails: the customer
+     always goes on to pay on Square.                                     */
+  email: "",
+
   /* ---- Square Payment Links ------------------------------------------
-     Create each one in Square Dashboard > Payments > Payment links >
-     Create link > "Collect a payment". Give it the fixed price below,
-     turn on a custom field titled "Your designs", and turn on shipping
-     address if you ship. Paste the link (https://square.link/u/...) here.
+     One link per price below ("Sell an item" or "Collect a payment" both
+     work; no custom fields needed, the order details come by email via
+     your email). Turn on shipping address if you ship.
      Leave "" and that option shows "Checkout opens soon".               */
   square: {
-    birchSingle1: "",   // 1 birch coaster              $12.99
-    birchFourPack: "",  // 4 birch coasters + holder    $39.99
-    slateSingle1: "",   // 1 slate coaster              $9.99
-    slateFourPack: "",  // 4 slate coasters + holder    $29.99
-    customDeposit: ""   // custom-order deposit: "Collect a payment" with
-                        // "Allow buyer to set the price" ON and a custom
-                        // field titled "Order name or reference"
+    birchSingle1: "https://square.link/u/r5NJjXKp",   // 1 birch coaster              $12.99
+    birchFourPack: "https://square.link/u/WY5mTjZo",  // 4 birch coasters + holder    $39.99
+    slateSingle1: "https://square.link/u/g1kbt4LI",   // 1 slate coaster              $9.99
+    slateFourPack: "https://square.link/u/W2F6Y8pS",  // 4 slate coasters + holder    $29.99
+    slateClaireSet: "https://square.link/u/9WbmwO4i",  // Claire's hand-lettered set of 6 (slate)   $40.00
+    customDeposit: "https://square.link/u/38HKrWzO"   // custom artwork payment (custom page)
   },
 
   /* ---- Packages: prices by material (must match the Square links) -----
@@ -30,7 +36,9 @@ window.STORE = {
       blurb: "One coaster, engraved and finished by hand." },
     { id: "fourPack", name: "Four-pack + holder", count: 4,
       price: { birch: 39.99, slate: 29.99 },
-      blurb: "Tap any four designs, or tap one design four times. Comes with a plain or MOBILE countertop holder." }
+      blurb: "Tap any four designs, or tap one design four times. Comes with a plain or MOBILE countertop holder." },
+    // Claire's full set: not shown as a card; chosen with "Get all six" in the Christmas section.
+    { id: "claireSet", name: "Claire’s hand-lettered set of 6", count: 6, price: { slate: 40 }, hidden: true, squareKey: "slateClaireSet" }
   ],
 
   /* ---- Holder choice for the four-pack (same price either way) ------- */
@@ -75,15 +83,22 @@ window.STORE = {
         { id: "sweet-home-alabama",  name: "Sweet Home Alabama",  materials: ["birch", "slate"] }
       ] },
     { id: "christmas", name: "Christmas", title: "The Christmas Collection",
-      lede: "A Gulf Coast Christmas, engraved for the season on warm birch in your choice of ring.",
-      materials: ["birch"],
-      seasonal: "Limited holiday run · Birch only",
+      lede: "A Gulf Coast Christmas, engraved for the season: scenes on warm birch in your choice of ring, and Claire’s hand-lettered sayings on slate.",
+      seasonal: "Limited holiday run",
       designs: [
         { id: "santas-gulf-coast-stop",  name: "Santa’s Gulf Coast Stop",  materials: ["birch"] },
         { id: "christmas-under-the-oaks", name: "Christmas Under the Oaks", materials: ["birch"] },
         { id: "azalea-city-christmas",   name: "Azalea City Christmas",   materials: ["birch"] },
-        { id: "christmas-in-mobile",     name: "Christmas in Mobile",     materials: ["birch"] }
-      ] }
+        { id: "christmas-in-mobile",     name: "Christmas in Mobile",     materials: ["birch"] },
+        // Claire's hand-lettered sayings (slate only). "group" puts them under their own heading.
+        { id: "claire-all-is-calm",      name: "All is calm, all is bright", materials: ["slate"], group: "claire" },
+        { id: "claire-merry-and-bright", name: "Merry & bright",             materials: ["slate"], group: "claire" },
+        { id: "claire-joy-to-the-world", name: "Joy to the world",           materials: ["slate"], group: "claire" },
+        { id: "claire-oh-come",          name: "Oh come let us adore Him",   materials: ["slate"], group: "claire" },
+        { id: "claire-o-holy-night",     name: "O holy night",               materials: ["slate"], group: "claire" },
+        { id: "claire-merry-christmas",  name: "Merry Christmas",            materials: ["slate"], group: "claire" }
+      ],
+      groups: { claire: { title: "Hand-lettered by Claire", note: "Slate only. Buy them like any coaster, or get the whole set of six.", setPackage: "claireSet" } } }
   ],
 
   /* Shown under the checkout button. Edit to match how you deliver. */
@@ -91,11 +106,8 @@ window.STORE = {
 
   /* ---- Custom orders -------------------------------------------------- */
   custom: {
-    // Where the request form is sent. Paste a Formspree form URL
-    // (https://formspree.io/f/xxxxxxx). Leave "" and the form opens the
-    // customer's email app with everything filled in, sent to contactEmail.
-    formEndpoint: "",
-    contactEmail: "",                 // e.g. hello@madeofmobile.com
+    // Requests go to STORE.email above (via FormSubmit). Leave email blank
+    // and the request form waits until it's set.
     designFee: 20,                    // custom design: regular coaster price + this, once per design
     depositPercent: 50,               // shown in the steps; collected with customDeposit
     notice: "",                       // optional banner, e.g. "Order by Dec 12 for Christmas"

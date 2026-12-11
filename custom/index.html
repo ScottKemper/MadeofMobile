@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom orders · Engraved slate and birch, made in Mobile</title>
-<meta name="description" content="Custom laser-engraved slate and birch coasters, photo frames and business gifts, made in Mobile, Alabama. Request a quote and pay your deposit with Square.">
+<meta name="description" content="Custom laser-engraved slate and birch coasters, photo frames and business gifts, made in Mobile, Alabama. Send your idea and pay securely with Square.">
 <meta name="theme-color" content="#17191C">
 <meta property="og:title" content="Custom engraving · Made in Mobile">
 <meta property="og:description" content="Your photo, logo or landmark engraved in slate or birch.">
@@ -119,7 +119,7 @@
       <ol class="steps">
         <li><strong>Tell us your idea</strong>Send the form below with your photo or artwork.</li>
         <li><strong>Get your price</strong>We confirm the price from the table above and the timing for your piece.</li>
-        <li><strong>Pay your deposit</strong><span id="depositStep">Pay securely with Square to reserve your spot.</span></li>
+        <li><strong>Pay with Square</strong><span id="depositStep">Pay securely with Square to reserve your spot.</span></li>
         <li><strong>Approve your proof</strong>You see a preview before anything is engraved.</li>
       </ol>
     </section>
@@ -186,13 +186,13 @@
         <span class="eyebrow">Request received</span>
         <h3>THANK YOU! WE’LL BE IN TOUCH.</h3>
         <p class="muted" id="doneText">We’ll reply by email with a quote, usually within two business days.</p>
-        <a class="btn btn-brass" id="depositBtn" href="#" hidden>Pay deposit with Square</a>
-        <p class="hint" id="depositHint" hidden>Wait for your quote first. At checkout, enter your deposit amount and put your name in “Order name or reference.”</p>
+        <a class="btn btn-brass" id="depositBtn" href="#" hidden>Pay with Square</a>
+        <p class="hint" id="depositHint" hidden>Wait until we confirm your price by email, then pay here.</p>
       </div>
     </section>
 
     <section class="block narrow" style="margin-inline:auto;text-align:center" aria-label="Already have a quote">
-      <p class="muted">Already have a quote? <a href="#" id="depositLink">Pay your deposit with Square</a>.</p>
+      <p class="muted">Already confirmed your price with us? <a href="#" id="depositLink">Pay for your custom order with Square</a>.</p>
     </section>
   </div>
 </main>
@@ -216,7 +216,7 @@ const ICONS = {
 document.title = "Custom orders · " + S.brand;
 $("brand").textContent = S.brand;
 if (C.notice) { $("notice").textContent = C.notice; $("notice").hidden = false; }
-$("depositStep").textContent = `A ${C.depositPercent}% deposit, paid securely with Square, reserves your spot.`;
+$("depositStep").textContent = "Once we confirm your price, pay securely with Square to reserve your spot.";
 
 // Custom coaster pricing: regular price + design fee, once per design.
 const money = (n) => "$" + n.toFixed(2);
@@ -264,9 +264,10 @@ if (dep) { $("depositLink").href = dep; $("depositBtn").href = dep; $("depositBt
 else { $("depositLink").closest("section").hidden = true; }
 
 // Sending mode: Formspree endpoint, or the customer's email app.
-const mailMode = !C.formEndpoint;
+const FORM_URL = S.email ? "https://formsubmit.co/ajax/" + S.email.trim() : "";
+const mailMode = false;
 const missing = [];
-if (!C.formEndpoint && !C.contactEmail) missing.push("the order form");
+// (a missing email isn't shown to customers; the form just says requests open soon)
 if (!dep) missing.push("the Square deposit link");
 if (missing.length) { $("previewBar").textContent = `Preview: ${missing.join(" and ")} ${missing.length > 1 ? "aren’t" : "isn’t"} connected yet.`; $("previewBar").hidden = false; }
 if (mailMode) {
@@ -283,20 +284,22 @@ $("orderForm").addEventListener("submit", async (ev) => {
   if (files.length && !$("rights").checked) { st.textContent = "Please confirm you have permission to use the photo or logo."; st.classList.add("err"); $("rights").focus(); return; }
 
   if (mailMode) {
-    if (!C.contactEmail) { st.textContent = "Ordering opens soon. Please check back shortly."; return; }
+    if (!S.email) { st.textContent = "Ordering opens soon. Please check back shortly."; return; }
     const d = new FormData(f);
     const names = files.map((f) => f.name);
     const body = [...d.entries()].filter(([k, v]) => k !== "_gotcha" && !(v instanceof File)).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join("\n")
       + (names.length ? `\nimages to attach: ${names.join(", ")}` : "");
-    location.href = `mailto:${C.contactEmail}?subject=${encodeURIComponent("Custom order request: " + $("type").value)}&body=${encodeURIComponent(body + "\n\n(Photos or artwork attached)")}`;
+    location.href = `mailto:${S.email}?subject=${encodeURIComponent("Custom order request: " + $("type").value)}&body=${encodeURIComponent(body + "\n\n(Photos or artwork attached)")}`;
     showDone("Your email app should have opened with your request. Attach your photo and press send, and we’ll reply with a quote.");
     return;
   }
+  if (!FORM_URL) { st.textContent = "Ordering opens soon. Please check back shortly."; return; }
   $("sendBtn").disabled = true; st.textContent = "Sending…";
   try {
-    const fd = new FormData(f); fd.delete("photo"); files.forEach((file) => fd.append("photo", file, file.name));
+    const fd = new FormData(f); fd.delete("photo"); files.forEach((file, i) => fd.append(i ? "attachment" + i : "attachment", file, file.name));
+    fd.append("_subject", `Custom order request: ${$("type").value}`); fd.append("_template", "table"); fd.append("_captcha", "false");
     fd.append("preview_settings", `${pv.mat}${pv.mat === "birch" ? ", " + pv.ring + " ring" : ", " + (pv.style === "photo" ? "photo" : "line art") + " style"}, zoom ${pv.zoom}%`);
-    const r = await fetch(C.formEndpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+    const r = await fetch(FORM_URL, { method: "POST", body: fd, headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error(r.status);
     showDone();
   } catch (e) {

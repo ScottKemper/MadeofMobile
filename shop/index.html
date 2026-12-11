@@ -46,6 +46,10 @@
   .collection.xmas { border-top: 0; margin-top: 44px; padding: 26px 18px 28px; border-radius: 22px; background:
       radial-gradient(circle at 12% 0%, rgba(158,43,37,.22), transparent 45%), radial-gradient(circle at 95% 100%, rgba(47,93,58,.25), transparent 45%), var(--panel); border: 1px solid var(--line); }
   .design.off .tap { opacity: .4; }
+  .subgroup { margin-top: 34px; padding-top: 24px; border-top: 1px dashed rgba(201,162,116,.35); }
+  .sub-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .sub-head h3 { color: var(--ivory); letter-spacing: .08em; }
+  .set-btn { align-self: flex-start; min-height: 44px; font-size: 14px; padding: 0 18px; margin-top: 6px; }
   .designs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; }
   .design { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .design .coaster { width: 100%; }
@@ -92,6 +96,13 @@
   dialog::backdrop { background: rgba(0,0,0,.6); }
   .dlg { padding: 24px 20px; display: flex; flex-direction: column; gap: 14px; }
   .dlg ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .order-lines { list-style: none; margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--ground); display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .order-lines .q { color: var(--brass); font-weight: 700; margin-right: 6px; }
+  .dlg .field { display: flex; flex-direction: column; gap: 4px; }
+  .dlg label { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+  .dlg input { min-height: 46px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--ground); color: var(--ivory); padding: 10px 12px; font: 16px var(--body); }
+  .note.err { color: #E7A08A; min-height: 0; }
+  .note.err:empty { display: none; }
   .dlg textarea { width: 100%; min-height: 128px; resize: vertical; border-radius: 12px; border: 1px solid var(--line-2); background: var(--ground); color: var(--ivory); padding: 12px; font: 14px/1.45 var(--body); }
   .dlg .row { display: flex; gap: 10px; }
   .dlg .row .btn { flex: 1; }
@@ -180,18 +191,17 @@
   <form method="dialog" class="dlg">
     <h3 id="dlgTitle">ALMOST THERE</h3>
     <p id="dlgSummary" style="font-weight:600"></p>
-    <ol>
-      <li>Your picks are below. We’ll copy them for you.</li>
-      <li>On Square’s checkout page, paste them into <strong style="color:var(--ivory)">Your designs</strong>.</li>
-      <li>Pay securely with card, Apple Pay or Google Pay.</li>
-    </ol>
-    <label class="sr-only" for="picksText">Your picks</label>
-    <textarea id="picksText" readonly></textarea>
+    <ul class="order-lines" id="orderLines"></ul>
+    <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name" required></div>
+    <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" inputmode="email" required></div>
+    <div class="field"><label for="cNote">Note (optional)</label><input id="cNote" placeholder="Gift, pickup time, anything we should know"></div>
     <p class="note" id="fulfill"></p>
+    <p class="note err" id="orderStatus" role="status"></p>
     <div class="row">
       <button class="btn btn-line" value="cancel" type="submit">Back</button>
-      <button class="btn btn-brass" type="button" id="goBtn">Copy &amp; go to Square</button>
+      <button class="btn btn-brass" type="button" id="goBtn">Pay with Square</button>
     </div>
+    <p class="note" style="text-align:center">You’ll pay securely on Square’s page: card, Apple Pay or Google Pay.</p>
   </form>
 </dialog>
 
@@ -212,7 +222,10 @@ document.title = "Shop coasters · " + S.brand;
 $("birchSpec").textContent = S.materials.birch.spec + " Choose a " + Object.values(S.rings).map((r) => r.name.toLowerCase()).join(" or ") + " ring.";
 $("slateSpec").textContent = S.materials.slate.spec;
 $("fulfill").textContent = S.fulfillmentNote;
-if (!Object.values(S.square).some(Boolean)) $("previewBar").hidden = false;
+{ const miss = [];
+  const links = ["birchSingle1", "birchFourPack", "slateSingle1", "slateFourPack"].filter((k) => !S.square[k]);
+  if (links.length) miss.push(`${links.length} Square link${links.length > 1 ? "s" : ""}`);
+  if (miss.length) { $("previewBar").textContent = `Preview: ${miss.join(" and ")} not connected yet.`; $("previewBar").hidden = false; } }
 const start = new URLSearchParams(location.search).get("collection");
 if (start) addEventListener("load", () => document.getElementById(start)?.scrollIntoView());
 
@@ -221,7 +234,7 @@ const cap = () => pkg.max || pkg.count;
 const H = () => (pkg.id === "fourPack" ? S.holders[holder] : null);
 const basePrice = (p, m) => p.prices ? p.prices[m][0] : p.price[m];
 const priceFor = () => pkg.prices ? pkg.prices[mat][Math.max(picks.length, 1) - 1] : pkg.price[mat];
-const linkFor = () => S.square[mat + (pkg.id === "single" ? "Single" + picks.length : "FourPack")];
+const linkFor = () => pkg.squareKey ? S.square[pkg.squareKey] : S.square[mat + (pkg.id === "single" ? "Single" + picks.length : "FourPack")];
 const pkgName = () => H() ? `Four-pack + ${H().name.toLowerCase().replace("mobile", "MOBILE")}` : pkg.name;
 const design = (id) => ALL.find((d) => d.id === id);
 const pickLabel = (p) => `${design(p.id).name} - ${p.mat}${p.ring ? ", " + S.rings[p.ring].name.toLowerCase() + " ring" : ""}`;
@@ -237,11 +250,11 @@ function coasterHTML(d, m, r) {
 }
 
 function renderPackages() {
-  $("packages").innerHTML = S.packages.map((p) => `
+  $("packages").innerHTML = S.packages.filter((p) => !p.hidden).map((p) => `
     <button type="button" class="pkg" data-pkg="${p.id}" aria-pressed="${p.id === pkg.id}">
       <span class="pkg-name">${p.name}</span>
       <span class="pkg-price">${money(basePrice(p, mat))}${p.max > 1 ? " ea" : ""}</span>
-      <span class="pkg-blurb">${p.blurb}${Object.keys(S.materials).length > 1 ? `<br><span class="pkg-alt">${Object.keys(S.materials)
+      <span class="pkg-blurb">${p.blurb}${Object.keys(p.price || p.prices).length > 1 ? `<br><span class="pkg-alt">${Object.keys(S.materials)
         .map((m) => `${S.materials[m].name} ${money(basePrice(p, m))}${p.max > 1 ? " ea" : ""}`).join(" · ")}</span>` : ""}</span>
     </button>`).join("");
 }
@@ -257,30 +270,48 @@ function renderOptions() {
     `<button type="button" data-holder="${k}" aria-pressed="${k === holder}">${h.name}${h.price ? " · " + money(h.price) : ""}</button>`).join("");
 }
 
+function designCard(d, full) {
+  const showMat = d.materials.includes(mat) ? mat : d.materials[0];   // shown in its own material; a tap switches the order
+  const n = picks.filter((p) => p.id === d.id && p.mat === showMat && (p.ring || null) === (hasRing(showMat) ? ring : null)).length;
+  return `<li class="design${n ? " picked" : ""}">
+    <button type="button" class="tap" data-add="${d.id}" ${full ? 'aria-disabled="true"' : ""}
+            aria-label="Add ${d.name} in ${showMat}${n ? `, ${n} picked` : ""}">
+      ${coasterHTML(d, showMat, ring)}<span class="badge" aria-hidden="true">${n}</span>
+    </button>
+    <span class="design-name">${d.name}</span>
+  </li>`;
+}
+
 function renderDesigns() {
-  const full = cap() > 1 && picks.length >= cap();
+  const full = !pkg.squareKey && cap() > 1 && picks.length >= cap();   // a chosen set never blocks taps
   $("collections").innerHTML = S.collections.map((c) => {
-    const mats = c.materials || Object.keys(S.materials);
-    const avail = mats.includes(mat);
-    const showMat = avail ? mat : mats[0];          // e.g. Christmas stays shown in birch while slate is picked
+    const main = c.designs.filter((d) => !d.group);
+    const groups = Object.entries(c.groups || {});
+    const mats = [...new Set(main.map((d) => d.materials).flat())];
+    const mainNote = main.length && !mats.includes(mat)
+      ? `<span class="col-note">${groups.length ? "These scenes are " : ""}${mats.map((m) => S.materials[m].name).join(" & ")} only. Tapping one switches your order to ${S.materials[mats[0]].name.toLowerCase()}.</span>` : "";
     return `<section class="collection${c.id === "christmas" ? " xmas" : ""}" id="${c.id}" aria-labelledby="h-${c.id}">
       <div class="col-head">
         ${c.seasonal ? `<span class="seasonal">${c.seasonal}</span>` : ""}
         <h2 id="h-${c.id}">${c.title}</h2>
         <p>${c.lede}</p>
-        ${avail ? "" : `<span class="col-note">${mats.map((m) => S.materials[m].name).join(" & ")} only. Tapping one switches your order to ${S.materials[mats[0]].name.toLowerCase()}.</span>`}
+        ${mainNote}
       </div>
-      <ul class="designs">${c.designs.map((d) => {
-        const ok = d.materials.includes(showMat);       // birch-only designs stay tappable while slate is picked
-        const n = picks.filter((p) => sameKind(p, d)).length;
-        return `<li class="design${n ? " picked" : ""}${ok ? "" : " off"}">
-          <button type="button" class="tap" ${ok ? `data-add="${d.id}"` : "disabled"} ${ok && full ? 'aria-disabled="true"' : ""}
-                  aria-label="${ok ? `Add ${d.name} in ${showMat}${n ? `, ${n} picked` : ""}` : `${d.name} is not available`}">
-            ${coasterHTML(d, showMat, ring)}<span class="badge" aria-hidden="true">${n}</span>
-          </button>
-          <span class="design-name">${d.name}</span>
-        </li>`;
-      }).join("")}</ul>
+      <ul class="designs">${main.map((d) => designCard(d, full)).join("")}</ul>
+      ${groups.map(([gid, g]) => {
+        const ds = c.designs.filter((d) => d.group === gid);
+        const sp = g.setPackage && S.packages.find((p) => p.id === g.setPackage);
+        const spMat = sp && Object.keys(sp.price)[0];
+        const spOpen = sp && S.square[sp.squareKey];
+        return `<div class="subgroup" id="${gid}">
+          <div class="sub-head">
+            <h3>${g.title.toUpperCase()}</h3>
+            <p class="note">${g.note}</p>
+            ${sp ? `<button type="button" class="btn btn-brass set-btn" data-set="${sp.id}" ${spOpen ? "" : "disabled"}>${spOpen ? `Get all ${sp.count} · ${money(sp.price[spMat])}` : `Set of ${sp.count} · ${money(sp.price[spMat])} · opens soon`}</button>` : ""}
+          </div>
+          <ul class="designs">${ds.map((d) => designCard(d, full)).join("")}</ul>
+        </div>`;
+      }).join("")}
     </section>`;
   }).join("");
 }
@@ -301,8 +332,9 @@ function renderPicks() {
   $("totalNote").textContent = ready ? `${pkgName()} · ${picks.length} coaster${picks.length > 1 ? "s" : ""}`
     : need > 0 && picks.length ? `Pick ${need} more` : "Pick your designs";
   const btn = $("checkoutBtn");
-  btn.disabled = !ready || !linkFor();
-  btn.textContent = ready && !linkFor() ? "Checkout opens soon" : "Checkout with Square";
+  const open = !!linkFor();
+  btn.disabled = !ready || !open;
+  btn.textContent = ready && !open ? "Checkout opens soon" : "Checkout";
 }
 
 function render() { renderPackages(); renderOptions(); renderDesigns(); renderPicks(); }
@@ -315,6 +347,7 @@ $("packages").addEventListener("click", (e) => {
 $("matSeg").addEventListener("click", (e) => {
   const b = e.target.closest("[data-mat]"); if (!b || b.dataset.mat === mat) return;
   mat = b.dataset.mat;
+  if (pkg.squareKey) { pkg = S.packages[0]; picks = []; }   // a fixed set has one material
   // One material per order: carry the picks over to the new material.
   const before = picks.length;
   picks = picks.filter((p) => design(p.id).materials.includes(mat))
@@ -328,11 +361,15 @@ $("collections").addEventListener("click", (e) => {
   const b = e.target.closest("[data-add]"); if (!b) return;
   let switched = "";
   const dm = design(b.dataset.add).materials;
-  if (!dm.includes(mat)) {                         // e.g. a Christmas (birch-only) design tapped while slate is picked
+  if (pkg.squareKey) { pkg = S.packages[0]; picks = []; }   // leaving a fixed set: start a normal order
+  if (!dm.includes(mat)) {                         // a design made only in the other material
     if (cap() > 1 && picks.length >= cap()) return;
     mat = dm[0];
+    const before = picks.length;
     picks = picks.filter((p) => design(p.id).materials.includes(mat)).map((p) => ({ ...p, mat, ring: hasRing(mat) ? (p.ring || ring) : null }));
-    switched = `Switched your order to ${S.materials[mat].name.toLowerCase()}: ${design(b.dataset.add).name} is ${S.materials[mat].name.toLowerCase()} only.`;
+    const gone = before - picks.length;
+    switched = `Switched your order to ${S.materials[mat].name.toLowerCase()}: ${design(b.dataset.add).name} is ${S.materials[mat].name.toLowerCase()} only.` +
+      (gone ? ` ${gone} pick${gone > 1 ? "s" : ""} not made in ${mat} ${gone > 1 ? "were" : "was"} removed.` : "");
   }
   const pick = { id: b.dataset.add, mat, ring: hasRing(mat) ? ring : null };
   if (cap() === 1) picks = [pick];                 // single: tap another design to swap
@@ -340,28 +377,66 @@ $("collections").addEventListener("click", (e) => {
   render();
   if (switched) $("gridNote").textContent = switched;
 });
+$("collections").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  pkg = S.packages.find((p) => p.id === b.dataset.set);
+  mat = Object.keys(pkg.price)[0];
+  const c = S.collections.find((c) => Object.values(c.groups || {}).some((g) => g.setPackage === pkg.id));
+  const gid = Object.entries(c.groups).find(([, g]) => g.setPackage === pkg.id)[0];
+  picks = c.designs.filter((d) => d.group === gid).map((d) => ({ id: d.id, mat, ring: null }));
+  render();
+  $("gridNote").textContent = `${pkg.name} added: ${money(pkg.price[mat])}.`;
+  document.querySelector(".checkout-bar").scrollIntoView({ behavior: "smooth", block: "end" });
+});
 $("pickList").addEventListener("click", (e) => {
   const b = e.target.closest("[data-remove]"); if (!b) return;
   picks.splice(+b.dataset.remove, 1); render();
 });
 $("clearBtn").addEventListener("click", () => { picks = []; render(); });
 
-const picksText = () => {
+// ---- Checkout: email the order to the shop, then pay on Square ----
+const lines = () => {
   const counts = new Map();
   picks.forEach((p) => { const k = pickLabel(p); counts.set(k, (counts.get(k) || 0) + 1); });
-  return `${pkgName()}, ${S.materials[mat].name.toLowerCase()} (${money(priceFor())}): ` +
-    [...counts].map(([k, n]) => n > 1 ? `${k} x${n}` : k).join("; ");
+  return [...counts].map(([k, n]) => ({ n, k }));
 };
+const ORDER_URL = S.email ? "https://formsubmit.co/ajax/" + S.email.trim() : "";
+const orderNo = () => "MOM-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
+try { $("cName").value = localStorage.getItem("mom_name") || ""; $("cEmail").value = localStorage.getItem("mom_email") || ""; } catch (e) {}
+
 $("checkoutBtn").addEventListener("click", () => {
-  $("dlgSummary").textContent = `${pkgName()} · ${money(priceFor())}`;
-  $("picksText").value = picksText();
+  $("dlgSummary").textContent = `${pkgName()}, ${S.materials[mat].name.toLowerCase()} · ${money(priceFor())}`;
+  $("orderLines").innerHTML = lines().map(({ n, k }) => `<li><span class="q">${n}×</span>${k.replace(/ - (birch|slate)/, "")}</li>`).join("");
+  $("orderStatus").textContent = "";
   $("dlg").showModal();
 });
+["cName", "cEmail"].forEach((id) => $(id).addEventListener("input", () => { $("orderStatus").textContent = ""; }));
 $("goBtn").addEventListener("click", async () => {
-  const text = $("picksText").value;
-  try { await navigator.clipboard.writeText(text); }
-  catch (e) { $("picksText").select(); try { document.execCommand("copy"); } catch (_) {} }
-  window.location.href = linkFor();
+  const name = $("cName").value.trim(), email = $("cEmail").value.trim(), st = $("orderStatus");
+  const pay = () => { window.location.href = linkFor(); };
+  if (!name || !$("cEmail").checkValidity() || !email) { st.textContent = "Please add your name and a valid email so we can match your order."; (name ? $("cEmail") : $("cName")).focus(); return; }
+  try { localStorage.setItem("mom_name", name); localStorage.setItem("mom_email", email); } catch (e) {}
+  const no = orderNo(), btn = $("goBtn");
+  const order = {
+    _subject: `Coaster order ${no}: ${pkgName()}, ${mat} (${money(priceFor())})`,
+    _template: "table", _captcha: "false",
+    order_number: no, name, email, _replyto: email,
+    set: pkgName(), material: S.materials[mat].name, total: money(priceFor()),
+    designs: lines().map(({ n, k }) => `${n} x ${k}`).join("; "),
+    note: $("cNote").value.trim(),
+    square_link: linkFor(),
+    placed: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) + " CT"
+  };
+  if (!ORDER_URL) return pay();
+  btn.disabled = true; btn.textContent = "Opening Square…"; st.textContent = "";
+  // Send the order details, but never hold up payment: go to Square once sent, or after 6 s at most.
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+  try {
+    await fetch(ORDER_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order), signal: ctl.signal });
+  } catch (e) { /* payment still goes ahead */ }
+  clearTimeout(t);
+  try { sessionStorage.setItem("mom_last_order", no); } catch (e) {}
+  pay();
 });
 
 render();
