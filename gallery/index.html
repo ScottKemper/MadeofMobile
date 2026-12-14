@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gallery · Made of Mobile</title>
+<meta name="description" content="Coasters, slate, vases, lamps and kinetic light art made by Made of Mobile.">
+<meta name="theme-color" content="#17191C">
+<link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .gal-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .gal-nav a { font-size: 14px; padding: 8px 14px; border-radius: 18px; border: 1px solid var(--line-2); color: var(--ivory); text-decoration: none; }
+  .gal-nav a:hover { border-color: var(--brass); color: var(--brass); }
+  .gal { margin-top: 40px; scroll-margin-top: 80px; }
+  .gal-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .gal-head p { color: var(--muted); font-size: 15px; max-width: 560px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+  .tile { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #0f1012; cursor: zoom-in; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+  .tile.round img { object-fit: contain; padding: 8%; }
+  .tile:hover img { transform: scale(1.04); }
+  .tile .tag { position: absolute; left: 8px; top: 8px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding: 3px 8px; border-radius: 10px; background: rgba(23,25,28,.8); color: var(--muted); }
+  .empty { color: var(--muted-2); font-size: 14px; padding: 18px; border: 1px dashed var(--line-2); border-radius: 16px; }
+  dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(94vw, 900px); width: 100%; }
+  dialog.lb::backdrop { background: rgba(8,9,10,.92); }
+  .lb-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .lb-fig img { max-width: 100%; max-height: 78vh; border-radius: 14px; background: #0f1012; }
+  .lb-fig figcaption { color: var(--ivory); font-size: 15px; text-align: center; }
+  .lb-bar { display: flex; gap: 10px; justify-content: center; }
+  .lb-bar button { min-width: 48px; min-height: 44px; border-radius: 22px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ivory); font-size: 16px; cursor: pointer; padding: 0 16px; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../shop/">Shop</a>
+    <a href="../claire/">Claire’s</a>
+    <a href="../custom/">Custom</a>
+    <a href="../vases/">Vases</a>
+    <a href="../kinetic/">Kinetic</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="wrap">
+    <span class="eyebrow">Gallery</span>
+    <h1>Made in Mobile</h1>
+    <p class="lede">A look at what we make. Tap any picture to see it bigger.</p>
+    <nav class="gal-nav" aria-label="Gallery sections"><a href="#engraving">Engraving</a><a href="#vases">Vases &amp; lamps</a><a href="#kinetic">Kinetic art</a></nav>
+  </div></section>
+  <div class="wrap">
+    <section class="gal" id="engraving" aria-labelledby="gEng">
+      <div class="gal-head"><div><span class="eyebrow">Custom engraving</span><h2 id="gEng">Coasters, slate plates &amp; wall hangings</h2><p>Laser-engraved birch and natural slate: our city and Christmas collections and custom pieces.</p></div>
+        <a class="btn btn-brass" href="../shop/">Shop coasters</a></div>
+      <ul class="grid" data-gal="engraving"></ul>
+    </section>
+    <section class="gal" id="vases" aria-labelledby="gVas">
+      <div class="gal-head"><div><span class="eyebrow">Custom vases &amp; lamps</span><h2 id="gVas">Vases, lamps &amp; ring lamps</h2><p>3D printed to order from designs people shape themselves.</p></div>
+        <a class="btn btn-brass" href="../vases/">Design yours</a></div>
+      <ul class="grid" data-gal="vases"></ul>
+    </section>
+    <section class="gal" id="kinetic" aria-labelledby="gKin">
+      <div class="gal-head"><div><span class="eyebrow">Custom kinetic art</span><h2 id="gKin">Kinetic light art</h2><p>Two glowing discs that turn into patterns that never repeat.</p></div>
+        <a class="btn btn-brass" href="../kinetic/">Design yours</a></div>
+      <ul class="grid" data-gal="kinetic"></ul>
+    </section>
+  </div>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Picture">
+  <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="lb-bar"><button type="button" id="lbPrev" aria-label="Previous">‹</button><button type="button" id="lbClose">Close</button><button type="button" id="lbNext" aria-label="Next">›</button></div>
+</dialog>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <nav class="foot-links" aria-label="More">
+    <a href="../">Home</a><a href="../shop/">Shop</a><a href="../claire/">Claire’s Creations</a><a href="../custom/">Custom</a><a href="../gallery/">Gallery</a><a href="../contact/">Contact</a><a href="../terms/">Terms &amp; returns</a>
+  </nav>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
+
+<script src="../assets/store-config.js"></script>
+<script>
+(function () {
+  var S = window.STORE || {}, G = S.gallery || {}, $ = function (id) { return document.getElementById(id); };
+  $("brand").textContent = S.brand || "Made of Mobile";
+  var esc = function (t) { return String(t || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var url = function (src) { return /^(https?:|\/)/.test(src) ? src : "../" + src; };
+  var list = [], cur = 0;
+  document.querySelectorAll("[data-gal]").forEach(function (ul) {
+    var items = (G[ul.dataset.gal] || []).filter(function (i) { return i && i.src; });
+    if (!items.length) { ul.outerHTML = '<p class="empty">Photos coming soon.</p>'; return; }
+    ul.innerHTML = items.map(function (it) {
+      var n = list.push(it) - 1, round = /images\/designs\//.test(it.src);
+      return '<li><button type="button" class="tile' + (round ? " round" : "") + '" data-i="' + n + '" aria-label="' + esc(it.caption || "Open picture") + '">' +
+        '<img src="' + esc(url(it.src)) + '" alt="' + esc(it.caption) + '" loading="lazy">' + (it.preview ? '<span class="tag">Preview</span>' : "") + "</button></li>";
+    }).join("");
+  });
+  function show(i) { cur = (i + list.length) % list.length; var it = list[cur]; $("lbImg").src = url(it.src); $("lbImg").alt = it.caption || ""; $("lbCap").textContent = (it.caption || "") + (it.preview ? " · design preview" : ""); }
+  document.addEventListener("click", function (e) { var t = e.target.closest(".tile"); if (!t) return; show(+t.dataset.i); $("lb").showModal(); });
+  $("lbPrev").onclick = function () { show(cur - 1); }; $("lbNext").onclick = function () { show(cur + 1); }; $("lbClose").onclick = function () { $("lb").close(); };
+  $("lb").addEventListener("click", function (e) { if (e.target === $("lb")) $("lb").close(); });
+  document.addEventListener("keydown", function (e) { if (!$("lb").open) return; if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+})();
+</script>
+</body>
+</html>

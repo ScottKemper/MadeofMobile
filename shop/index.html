@@ -75,6 +75,16 @@
   .pick-list button { width: 26px; height: 26px; border-radius: 13px; border: 0; background: var(--line); color: var(--ivory); cursor: pointer; font-size: 15px; line-height: 1; }
   .slot { padding: 6px 14px; border-radius: 18px; border: 1px dashed var(--line-2); color: var(--muted-2); font-size: 13px; }
   .note { font-size: 13px; color: var(--muted); }
+  .deliv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .deliv label { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 12px; cursor: pointer; font-size: 14px; font-weight: 600; }
+  .deliv label span { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .deliv input { position: absolute; opacity: 0; pointer-events: none; }
+  .deliv label:has(input:checked) { border-color: var(--brass); background: rgba(201,162,116,.1); }
+  .deliv label:has(input:focus-visible) { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .sums { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .sums td { padding: 4px 0; color: var(--muted); }
+  .sums td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ivory); }
+  .sums tr.tot td { border-top: 1px solid var(--line); padding-top: 8px; font-weight: 700; color: var(--ivory); }
 
   .checkout-bar { position: sticky; bottom: 0; z-index: 15; margin-top: 28px; background: rgba(23,25,28,.96); border-top: 1px solid var(--line); backdrop-filter: blur(8px); }
   .checkout-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -113,11 +123,13 @@
 <div class="preview-bar" id="previewBar" hidden>Preview: Square checkout links aren’t connected yet.</div>
 
 <header class="top"><div class="wrap">
-  <a class="wordmark" href="../shop/" id="brand">Made of Mobile</a>
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
   <nav class="nav" aria-label="Site">
     <a href="./" aria-current="page">Shop</a>
     <a href="../claire/">Claire’s</a>
     <a href="../custom/">Custom</a>
+    <a href="../vases/">Vases</a>
+    <a href="../kinetic/">Kinetic</a>
     <a href="../contact/">Contact</a>
   </nav>
 </div></header>
@@ -186,6 +198,9 @@
 
 <footer class="foot"><div class="wrap">
   <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <nav class="foot-links" aria-label="More">
+    <a href="../">Home</a><a href="../shop/">Shop</a><a href="../claire/">Claire’s Creations</a><a href="../custom/">Custom</a><a href="../gallery/">Gallery</a><a href="../contact/">Contact</a><a href="../terms/">Terms &amp; returns</a>
+  </nav>
   <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
   <small><a href="../contact/">Questions? Send us a message</a></small>
 </div></footer>
@@ -195,6 +210,12 @@
     <h3 id="dlgTitle">ALMOST THERE</h3>
     <p id="dlgSummary" style="font-weight:600"></p>
     <ul class="order-lines" id="orderLines"></ul>
+    <fieldset class="deliv" id="deliv" style="border:0;padding:0;margin:0">
+      <legend class="note" style="margin-bottom:6px">How do you want it?</legend>
+      <label><input type="radio" name="deliv" value="pickup" checked><b id="dPickName">Pickup in Mobile</b><span>Free</span></label>
+      <label><input type="radio" name="deliv" value="ship"><b>Ship it</b><span id="dShipFee"></span></label>
+    </fieldset>
+    <table class="sums" id="sums"><tbody></tbody></table>
     <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name" required></div>
     <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" autocomplete="email" inputmode="email" required></div>
     <div class="field"><label for="cNote">Note (optional)</label><input id="cNote" placeholder="Gift, pickup time, anything we should know"></div>
@@ -204,10 +225,11 @@
       <button class="btn btn-line" value="cancel" type="submit">Back</button>
       <button class="btn btn-brass" type="button" id="goBtn">Pay with Square</button>
     </div>
-    <p class="note" style="text-align:center">You’ll pay securely on Square’s page: card, Apple Pay or Google Pay.</p>
+    <p class="note" style="text-align:center">You’ll pay securely on Square’s page: card, Apple Pay or Google Pay. Pick the same delivery there; Square works out the exact tax. By paying you agree to our <a href="../terms/" target="_blank" style="color:var(--brass)">terms &amp; returns</a>.</p>
   </form>
 </dialog>
 
+<script src="../assets/email.js"></script>
 <script src="../assets/store-config.js"></script>
 <script>
 const S = window.STORE;
@@ -224,7 +246,7 @@ $("brand").textContent = S.brand;
 document.title = "Shop coasters · " + S.brand;
 $("birchSpec").textContent = S.materials.birch.spec + " Choose a " + Object.values(S.rings).map((r) => r.name.toLowerCase()).join(" or ") + " ring.";
 $("slateSpec").textContent = S.materials.slate.spec;
-$("fulfill").textContent = S.fulfillmentNote;
+$("fulfill").textContent = S.shipping ? "" : S.fulfillmentNote; $("fulfill").hidden = !!S.shipping;
 { const miss = [];
   const links = ["birchSingle1", "birchFourPack", "slateSingle1", "slateFourPack"].filter((k) => !S.square[k]);
   if (links.length) miss.push(`${links.length} Square link${links.length > 1 ? "s" : ""}`);
@@ -332,7 +354,7 @@ function renderPicks() {
     ? (picks.length ? "Tap another design to swap it." : "")
     : `${picks.length} of ${pkg.count} picked` + (picks.length >= cap() ? " · set is full" : "");
   $("total").textContent = money(ready ? priceFor() : basePrice(pkg, mat));
-  $("totalNote").textContent = ready ? `${pkgName()} · ${picks.length} coaster${picks.length > 1 ? "s" : ""}`
+  $("totalNote").textContent = ready ? `${pkgName()} · ${picks.length} coaster${picks.length > 1 ? "s" : ""} · plus tax`
     : need > 0 && picks.length ? `Pick ${need} more` : "Pick your designs";
   const btn = $("checkoutBtn");
   const open = !!linkFor();
@@ -375,10 +397,16 @@ $("collections").addEventListener("click", (e) => {
       (gone ? ` ${gone} pick${gone > 1 ? "s" : ""} not made in ${mat} ${gone > 1 ? "were" : "was"} removed.` : "");
   }
   const pick = { id: b.dataset.add, mat, ring: hasRing(mat) ? ring : null };
+  let upgraded = false;
+  if (cap() === 1 && picks.length === 1 && picks[0].id === pick.id && picks[0].mat === mat) {
+    // tapping the same design again makes it a set of 4: tap it 4 times for 4 of one design
+    pkg = S.packages.find((p) => p.id === "fourPack") || pkg; upgraded = cap() > 1;
+  }
   if (cap() === 1) picks = [pick];                 // single: tap another design to swap
   else if (picks.length < cap()) picks.push(pick); else return;
   render();
   if (switched) $("gridNote").textContent = switched;
+  else if (upgraded) $("gridNote").textContent = `Made it a 4-pack. Tap ${design(pick.id).name} ${cap() - picks.length} more time${cap() - picks.length > 1 ? "s" : ""} for a full set, or tap other designs to mix.`;
 });
 $("collections").addEventListener("click", (e) => {
   const b = e.target.closest("[data-set]"); if (!b) return;
@@ -407,7 +435,26 @@ const ORDER_URL = S.email ? "https://formsubmit.co/ajax/" + S.email.trim() : "";
 const orderNo = () => "MOM-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 4).toUpperCase();
 try { $("cName").value = localStorage.getItem("mom_name") || ""; $("cEmail").value = localStorage.getItem("mom_email") || ""; } catch (e) {}
 
+const SHIP = S.shipping || { fee: 0 }, TAX = S.tax || { rate: 0 };
+const deliv = () => (document.querySelector('[name="deliv"]:checked') || {}).value || "pickup";
+const sums = () => {
+  const sub = priceFor(), ship = deliv() === "ship" ? (+SHIP.fee || 0) : 0;
+  const tax = Math.round(sub * (+TAX.rate || 0) * 100) / 100;
+  return { sub, ship, tax, total: Math.round((sub + ship + tax) * 100) / 100 };
+};
+const renderSums = () => {
+  const t = sums(), pct = TAX.rate ? ` ${+(TAX.rate * 100).toFixed(2)}%` : "";
+  $("sums").tBodies[0].innerHTML =
+    `<tr><td>Coasters</td><td>${money(t.sub)}</td></tr>` +
+    `<tr><td>${deliv() === "ship" ? (SHIP.label || "Shipping") : (SHIP.pickupLabel || "Pickup")}</td><td>${t.ship ? money(t.ship) : "Free"}</td></tr>` +
+    (TAX.rate ? `<tr><td>Estimated tax${pct}</td><td>${money(t.tax)}</td></tr>` : "") +
+    `<tr class="tot"><td>Estimated total</td><td>${money(t.total)}</td></tr>`;
+};
+if (SHIP.pickupLabel) $("dPickName").textContent = SHIP.pickupLabel.replace(/^Free /i, "").replace(/^./, (c) => c.toUpperCase());
+$("dShipFee").textContent = SHIP.fee ? money(+SHIP.fee) + " flat" : "Free";
+document.querySelectorAll('[name="deliv"]').forEach((r) => r.addEventListener("change", renderSums));
 $("checkoutBtn").addEventListener("click", () => {
+  renderSums();
   $("dlgSummary").textContent = `${pkgName()}, ${S.materials[mat].name.toLowerCase()} · ${money(priceFor())}`;
   $("orderLines").innerHTML = lines().map(({ n, k }) => `<li><span class="q">${n}×</span>${k.replace(/ - (birch|slate)/, "")}</li>`).join("");
   $("orderStatus").textContent = "";
@@ -421,16 +468,18 @@ $("goBtn").addEventListener("click", async () => {
   try { localStorage.setItem("mom_name", name); localStorage.setItem("mom_email", email); } catch (e) {}
   const no = orderNo(), btn = $("goBtn");
   const order = {
-    _subject: `Coaster order ${no}: ${pkgName()}, ${mat} (${money(priceFor())})`,
+    _subject: `Coaster order ${no}: ${pkgName()}, ${mat}, ${deliv() === "ship" ? "ship" : "pickup"} (${money(sums().total)} est.)`,
     _template: "table", _captcha: "false",
     order_number: no, name, email, _replyto: email,
     set: pkgName(), material: S.materials[mat].name, total: money(priceFor()),
+    delivery: deliv() === "ship" ? `Ship (${money(+SHIP.fee || 0)})` : "Pickup in Mobile",
+    estimated_tax: money(sums().tax), estimated_total: money(sums().total),
     designs: lines().map(({ n, k }) => `${n} x ${k}`).join("; "),
     note: $("cNote").value.trim(),
     square_link: linkFor(),
     placed: new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }) + " CT"
   };
-  if (!ORDER_URL) return pay();
+  if (!ORDER_URL) { try { sessionStorage.setItem("mom_last_order", JSON.stringify({ no, set: order.set, material: order.material, total: order.estimated_total, delivery: order.delivery, designs: order.designs, at: Date.now() })); } catch (e) {} return pay(); }
   btn.disabled = true; btn.textContent = "Opening Square…"; st.textContent = "";
   // Send the order details, but never hold up payment: go to Square once sent, or after 6 s at most.
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
@@ -438,7 +487,7 @@ $("goBtn").addEventListener("click", async () => {
     await fetch(ORDER_URL, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(order), signal: ctl.signal });
   } catch (e) { /* payment still goes ahead */ }
   clearTimeout(t);
-  try { sessionStorage.setItem("mom_last_order", no); } catch (e) {}
+  try { sessionStorage.setItem("mom_last_order", JSON.stringify({ no, set: order.set, material: order.material, total: order.estimated_total, delivery: order.delivery, designs: order.designs, at: Date.now() })); } catch (e) {}
   pay();
 });
 

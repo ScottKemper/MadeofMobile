@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank you · Made of Mobile</title>
+<meta name="description" content="Thanks for your order from Made of Mobile.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17191C">
+<link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .thanks { display: flex; flex-direction: column; gap: 16px; }
+  .summary { display: flex; flex-direction: column; gap: 6px; }
+  .summary dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; font-size: 15px; }
+  .summary dt { color: var(--muted-2); }
+  .summary dd { margin: 0; }
+  .next { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../shop/">Shop</a>
+    <a href="../claire/">Claire’s</a>
+    <a href="../custom/">Custom</a>
+    <a href="../vases/">Vases</a>
+    <a href="../kinetic/">Kinetic</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero"><div class="wrap narrow" style="margin-inline:auto">
+    <span class="eyebrow">Order received</span>
+    <h1>Thank you!</h1>
+    <p class="lede" id="lede">Your payment went through. We’ll start on your order and email you when it’s ready.</p>
+  </div></section>
+
+  <div class="wrap narrow thanks" style="margin-inline:auto">
+    <div class="card summary" id="summary" hidden>
+      <span class="eyebrow">Your order</span>
+      <dl id="summaryList"></dl>
+    </div>
+    <div class="card">
+      <span class="eyebrow">What happens next</span>
+      <ol class="next">
+        <li>Square emails your receipt right away.</li>
+        <li>We make your order by hand in Mobile.</li>
+        <li id="deliverLine">We email you when it’s ready to pick up or on its way.</li>
+      </ol>
+    </div>
+    <p class="muted" style="font-size:14px">Something not right, or want to add to your order? <a href="../contact/?topic=order">Send us a message</a> and mention your order number.</p>
+    <div class="actions">
+      <a class="btn btn-brass" href="../shop/">Keep shopping</a>
+      <a class="btn btn-line" href="../">Back to home</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <nav class="foot-links" aria-label="More">
+    <a href="../">Home</a><a href="../shop/">Shop</a><a href="../claire/">Claire’s Creations</a><a href="../custom/">Custom</a><a href="../gallery/">Gallery</a><a href="../contact/">Contact</a><a href="../terms/">Terms &amp; returns</a>
+  </nav>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
+
+<script src="../assets/store-config.js"></script>
+<script>
+const S = window.STORE || {};
+document.getElementById("brand").textContent = S.brand || "Made of Mobile";
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Custom-order payments come back with ?for=custom (set in that Square link's redirect URL).
+if (new URLSearchParams(location.search).get("for") === "custom") {
+  document.getElementById("lede").textContent = "Your payment went through. We’ll be in touch by email about your custom piece.";
+}
+// The shop remembers the order in this browser tab just before opening Square.
+try {
+  const o = JSON.parse(sessionStorage.getItem("mom_last_order") || "null");
+  if (o && o.no && Date.now() - (o.at || 0) < 6 * 3600e3) {
+    const rows = [["Order number", o.no], ["Set", o.set && o.material ? `${o.set}, ${o.material}` : o.set], ["Designs", o.designs], ["Delivery", o.delivery], ["Estimated total", o.total]].filter((r) => r[1]);
+    document.getElementById("summaryList").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    document.getElementById("summary").hidden = false;
+  }
+} catch (e) {}
+</script>
+</body>
+</html>

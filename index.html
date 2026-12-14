@@ -2,18 +2,176 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Made of Mobile · Laser-engraved coasters from Mobile, Alabama</title>
-<meta name="description" content="Laser-engraved Mobile, Alabama coasters in birch and slate, plus custom engraving.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Made of Mobile · Custom engraving, vases and kinetic art from Mobile, Alabama</title>
+<meta name="description" content="Laser-engraved coasters, slate plates and wall hangings, plus vases and kinetic light art you design yourself. Made to order in Mobile, Alabama.">
 <meta name="theme-color" content="#17191C">
 <meta property="og:title" content="Made of Mobile">
-<meta property="og:description" content="Laser-engraved Mobile, Alabama coasters in birch and slate, plus custom engraving.">
-<meta property="og:image" content="images/share.jpg">
+<meta property="og:description" content="Custom engraving, design-your-own vases and kinetic light art, made in Mobile, Alabama.">
+<meta property="og:image" content="images/home/engraving.webp">
 <link rel="icon" href="images/mobile-skyline.webp">
-<link rel="canonical" href="shop/">
-<meta http-equiv="refresh" content="0; url=shop/">
-<script>location.replace("shop/" + location.hash);</script>
-<style>body{margin:0;background:#17191C;color:#EDE4CF;font:16px/1.5 "Helvetica Neue",Arial,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#C9A274}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .hero .wrap { padding-block: 44px 30px; display: flex; flex-direction: column; gap: 12px; }
+  .hero h1 { max-width: 760px; }
+  .hero .lede { color: var(--muted); max-width: 620px; font-size: 16px; }
+
+  .choices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 900px) { .choices { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+  .choice { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); overflow: hidden; }
+  .choice-img { display: block; aspect-ratio: 1; background: #0f1012; overflow: hidden; }
+  .choice-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .choice:hover .choice-img img { transform: scale(1.03); }
+  .choice-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px 22px; flex: 1; }
+  .choice h2 { font-size: 22px; }
+  .choice p { color: var(--muted); font-size: 15px; }
+  .choice ul { margin: 2px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .choice .actions { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .choice .actions .btn { min-height: 46px; font-size: 15px; padding: 0 18px; }
+
+  .how { margin-top: 48px; border-radius: 22px; padding: 28px 22px; }
+  .how ol { list-style: none; counter-reset: s; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 700px) { .how ol { grid-template-columns: 1fr; } }
+  .how li { counter-increment: s; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #4A443B; }
+  .how li::before { content: counter(s); font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--brass-ink); }
+  .how strong { color: var(--ink); }
+  .gal-link { flex-basis: 100%; font-size: 14px; color: var(--brass); padding: 6px 0; }
+  .from { font-size: 13px; font-weight: 700; color: var(--brass); }
+  .about { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: start; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 12px; } }
+  .about p { color: var(--muted); font-size: 15px; }
+  .about p + p { margin-top: 12px; }
+  .contact-line { margin-top: 28px; text-align: center; color: var(--muted); font-size: 15px; }
+</style>
 </head>
-<body><p><a href="shop/">Shop Made of Mobile coasters</a></p></body>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="./" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="shop/">Shop</a>
+    <a href="claire/">Claire’s</a>
+    <a href="custom/">Custom</a>
+    <a href="vases/">Vases</a>
+    <a href="kinetic/">Kinetic</a>
+    <a href="contact/">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <span class="eyebrow">Handmade in Mobile, Alabama</span>
+    <h1>Engraved, printed and lit by hand, made to order.</h1>
+    <p class="lede">Pick where to start: something engraved in slate or birch, a vase you shape yourself, or a piece of kinetic light art you design on screen.</p>
+  </div></section>
+
+  <div class="wrap">
+    <ul class="choices">
+      <li class="choice">
+        <a class="choice-img" href="shop/" tabindex="-1" aria-hidden="true"><img data-photo="engraving" src="images/home/engraving.webp" alt="" width="600" height="600"></a>
+        <div class="choice-body">
+          <span class="eyebrow">Custom engraving</span>
+          <h2>Coasters, slate plates &amp; wall hangings</h2>
+          <p>Laser-engraved in warm birch and dark natural slate.</p>
+          <p class="from" data-from="engraving" hidden></p>
+          <ul>
+            <li>City and Christmas coaster collections</li>
+            <li>Your photo, logo, church or landmark</li>
+            <li>Slate plates and wall pieces up to 12 × 12 in</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-brass" href="shop/">Shop coasters</a>
+            <a class="btn btn-line" href="custom/">Start a custom piece</a>
+            <a class="gal-link" href="gallery/#engraving">See the gallery →</a>
+          </div>
+        </div>
+      </li>
+      <li class="choice">
+        <a class="choice-img" href="vases/" tabindex="-1" aria-hidden="true"><img data-photo="vases" src="images/home/vase.webp" alt="" width="600" height="600"></a>
+        <div class="choice-body">
+          <span class="eyebrow">Custom vases</span>
+          <h2>Design your own vase</h2>
+          <p>Twist it, stretch it, squish it, or draw its outline with your finger. Watch it take shape in 3D, then we print it.</p>
+          <p class="from" data-from="vases" hidden></p>
+          <ul>
+            <li>One of a kind, 3D printed to order</li>
+            <li>Make it a vase, or a glowing lamp</li>
+            <li>Mirrored pairs available</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-brass" href="vases/">Design your vase</a>
+            <a class="gal-link" href="gallery/#vases">See the gallery →</a>
+          </div>
+        </div>
+      </li>
+      <li class="choice">
+        <a class="choice-img" href="kinetic/" tabindex="-1" aria-hidden="true"><img data-photo="kinetic" src="images/home/kinetic.webp" alt="" width="600" height="600"></a>
+        <div class="choice-body">
+          <span class="eyebrow">Custom kinetic art</span>
+          <h2>Design your own kinetic light art</h2>
+          <p>Two thin glowing discs that turn against each other into patterns that never repeat, or line up to reveal a hidden portrait.</p>
+          <p class="from" data-from="kinetic" hidden></p>
+          <ul>
+            <li>Moiré patterns or a hidden photo</li>
+            <li>Warm LED backlight, USB-C power</li>
+            <li>Preview the motion before you order</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-brass" href="kinetic/">Design your piece</a>
+            <a class="gal-link" href="gallery/#kinetic">See the gallery →</a>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <section class="how ivory-band" aria-labelledby="howTitle">
+      <span class="eyebrow">How custom orders work</span>
+      <h2 id="howTitle">Your idea, our hands</h2>
+      <ol>
+        <li><strong>Design or describe it</strong>Shape it in a designer, or send us a photo and a few words.</li>
+        <li><strong>Get your price</strong>We reply by email with the price and timing.</li>
+        <li><strong>We make it</strong>You approve a proof, pay securely with Square, and we make it in Mobile.</li>
+      </ol>
+    </section>
+
+    <section class="about" aria-labelledby="aboutTitle">
+      <div>
+        <span class="eyebrow">About</span>
+        <h2 id="aboutTitle">Made in Mobile, one piece at a time</h2>
+      </div>
+      <div>
+        <p>Made of Mobile is a small home studio on the Gulf Coast. Scott designs, engraves, 3D prints and wires pieces here in Mobile, Alabama, and Claire designs her own line, from hand-lettered slate coasters to lamps and printed decor: see <a href="claire/" style="color:var(--brass)">Claire’s Creations</a>.</p>
+        <p>Nothing sits in a warehouse. Each order is made for the person who placed it, from the city and Christmas collections to a vase or a piece of light art you designed yourself.</p>
+      </div>
+    </section>
+    <p class="contact-line">Questions or an idea that doesn’t fit a box? <a href="contact/">Send us a message</a>.</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <nav class="foot-links" aria-label="More">
+    <a href="">Home</a><a href="shop/">Shop</a><a href="claire/">Claire’s Creations</a><a href="custom/">Custom</a><a href="gallery/">Gallery</a><a href="contact/">Contact</a><a href="terms/">Terms &amp; returns</a>
+  </nav>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
+
+<script src="assets/email.js"></script>
+<script src="assets/store-config.js"></script>
+<script>
+(function () {
+  var S = window.STORE || {};
+  document.getElementById("brand").textContent = S.brand || "Made of Mobile";
+  var from = S.startingPrices || {}, photos = S.photos || {};
+  document.querySelectorAll("[data-from]").forEach(function (el) { var t = from[el.dataset.from]; if (t) { el.textContent = t; el.hidden = false; } });
+  document.querySelectorAll("[data-photo]").forEach(function (img) {
+    var src = String(photos[img.dataset.photo] || "").trim(); if (!src) return;
+    var test = new Image(); test.onload = function () { img.src = src; }; test.src = src;   // keep the render if the photo is missing
+  });
+})();
+</script>
+</body>
 </html>

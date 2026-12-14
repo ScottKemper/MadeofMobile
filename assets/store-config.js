@@ -6,12 +6,17 @@ window.STORE = {
   brand: "Made of Mobile",            // name shown in the header of /shop and /custom
 
   /* ---- Your email -----------------------------------------------------
-     Orders and custom requests are emailed here through FormSubmit
-     (formsubmit.co): free, no account. The very first order sends you a
-     one-time "confirm" email from FormSubmit; click it and orders flow.
-     Checkout works even if this is blank or an email fails: the customer
-     always goes on to pay on Square.                                     */
-  email: "",
+     Orders, custom requests and contact messages are emailed to the address
+     in assets/email.js (a separate file you create once on GitHub, so site
+     updates never overwrite it). It holds one line:
+         window.SITE_EMAIL = "you@example.com";
+     Sent through FormSubmit (formsubmit.co): free, no account. The first
+     message sends you a one-time "confirm" email; click it and mail flows.
+     Optional: that confirm email also gives you a random code. Put the
+     code in email.js in place of the address and your address no longer
+     appears anywhere in the site:  window.SITE_EMAIL = "the-code";
+     Checkout works even if this is missing: customers still pay on Square. */
+  email: (window.SITE_EMAIL || "").trim(),
 
   /* ---- Square Payment Links ------------------------------------------
      One link per price below ("Sell an item" or "Collect a payment" both
@@ -138,7 +143,17 @@ window.STORE = {
   },
 
   /* Shown under the checkout button. Edit to match how you deliver. */
-  fulfillmentNote: "Free pickup in Mobile, or choose shipping at checkout.",
+  fulfillmentNote: "Free pickup in Mobile, or $6 flat-rate shipping.",
+
+  /* ---- Shipping and sales tax ------------------------------------------
+     Square adds these on its checkout page; the site shows the same numbers
+     so customers see the full price first. Keep them matching Square:
+       shipping fee  = Payment links > Settings > General > Fulfillment
+       tax rate      = your sales tax settings in Square
+     The site's tax is an estimate on the coasters (not shipping); Square
+     works out the exact amount. */
+  shipping: { fee: 6, label: "Flat-rate shipping (USPS)", pickupLabel: "Free pickup in Mobile" },
+  tax: { rate: 0.10, label: "Sales tax (Mobile, AL)" },
 
   /* ---- Custom orders -------------------------------------------------- */
   custom: {
@@ -154,8 +169,95 @@ window.STORE = {
         text: "Your logo, monogram or artwork on birch coasters in our printed collars." },
       { id: "photo-frame",  name: "Backlit engraved photo frame", price: "From $99",
         text: "A photo engraved on birch with a soft halo glow and an engraved nameplate." },
+      { id: "slate-art",    name: "Slate plates & wall hangings", price: "Quote",
+        text: "Larger engraved slate up to 12 × 12 in: maps, landmarks, family names and art for the wall or shelf." },
       { id: "business",     name: "Business & event orders",    price: "Quote",
-        text: "Client gifts, team sets, awards and event favors, made in Mobile." }
+        text: "Client gifts, team sets, awards and event favors, made in Mobile." },
+      // Shown on the custom page with a "Design yours" button that opens its designer.
+      { id: "vase",         name: "Custom vase or lamp",        price: "Lamp pairs $99", designer: "../vases/",
+        text: "Shape your own 3D-printed vase or glowing lamp in our designer, then send it to us." },
+      { id: "kinetic",      name: "Kinetic light art",          price: "Quote", designer: "../kinetic/",
+        text: "Two glowing discs that spin into endless patterns or reveal a hidden portrait. Design it, then send it." }
     ]
-  }
+  },
+
+  /* ---- Starting prices -----------------------------------------------
+     Shown on the home page cards and in the vase and kinetic designers.
+     Plain text, so write anything ("From $45", "Price by quote").
+     Leave a line "" to hide it. */
+  startingPrices: {
+    engraving: "Coasters from $9.99 · custom from $29.99",
+    vases:     "Mirrored lamp pairs $99 · single vases and lamps priced by quote",
+    kinetic:   "Priced by quote: we confirm by email before you pay"
+  },
+
+  /* ---- Real photos on the home page ------------------------------------
+     Upload a photo (square works best, about 1200 px, .jpg or .webp) to
+     images/home/ on GitHub, then put its path here. Blank = the render. */
+  photos: {
+    engraving: "",   // e.g. "images/home/coasters-photo.jpg"
+    vases:     "",
+    kinetic:   ""
+  },
+
+  /* Terms & Conditions, returns included, are on terms/index.html.
+     They read the shipping fee and tax rate from above. */
+
+  /* ---- Gallery (gallery/ page) ------------------------------------------
+     One list per section. Add real photos by uploading them to
+     images/gallery/ on GitHub and adding a line like:
+       { src: "images/gallery/heron-set.jpg", caption: "Heron set on the porch" },
+     Items marked preview: true get a small "Preview" tag (renders, not photos).
+     Put photos first; delete the previews once you have enough photos. */
+  gallery: {
+    engraving: [
+      { src: "images/designs/mobile-bay-birch.webp", caption: "Mobile Bay, birch", preview: true },
+      { src: "images/designs/heron-slate.webp", caption: "Heron, slate", preview: true },
+      { src: "images/designs/shrimp-boat-birch.webp", caption: "Shrimp boat, birch", preview: true },
+      { src: "images/designs/oyster-slate.webp", caption: "Oyster, slate", preview: true },
+      { src: "images/designs/mardi-gras-birch.webp", caption: "Mardi Gras, birch", preview: true },
+      { src: "images/designs/live-oak-slate.webp", caption: "Live oak, slate", preview: true },
+      { src: "images/designs/magnolia-birch.webp", caption: "Magnolia, birch", preview: true },
+      { src: "images/designs/christmas-under-the-oaks-birch.webp", caption: "Christmas under the oaks, birch", preview: true },
+      { src: "images/designs/claire-merry-christmas-slate.webp", caption: "Merry Christmas, Claire’s lettering on slate", preview: true },
+      { src: "images/designs/santas-gulf-coast-stop-birch.webp", caption: "Santa’s Gulf Coast stop, birch", preview: true }
+    ],
+    vases: [
+      { src: "images/gallery/lamp-ring.webp", caption: "Ring lamp: six twisted triangle columns around a center light", preview: true },
+      { src: "images/gallery/lamp-hexagon.webp", caption: "Twisted hexagon lamp on a birch-top base", preview: true },
+      { src: "images/gallery/lamp-pair.webp", caption: "Mirrored pair of square lamps", preview: true },
+      { src: "images/gallery/lamp-star-ring.webp", caption: "Ring lamp: eight star columns", preview: true },
+      { src: "images/gallery/vase-twist.webp", caption: "Twisted triangle vase", preview: true },
+      { src: "images/gallery/vase-petal.webp", caption: "Petal vase", preview: true }
+    ],
+    kinetic: [
+      { src: "images/gallery/kinetic-flower-rings.webp", caption: "Flower rings", preview: true },
+      { src: "images/gallery/kinetic-honeycomb.webp", caption: "Honeycomb", preview: true },
+      { src: "images/gallery/kinetic-spiral-dance.webp", caption: "Spiral dance", preview: true },
+      { src: "images/gallery/kinetic-fan-moire.webp", caption: "Fan moiré", preview: true },
+      { src: "images/gallery/kinetic-ripples.webp", caption: "Ripples", preview: true },
+      { src: "images/gallery/kinetic-stained-glass.webp", caption: "Stained glass", preview: true }
+    ]
+  },
+
+  /* ---- Visitor counts ----------------------------------------------------
+     Free, privacy-friendly counts with GoatCounter (goatcounter.com):
+     sign up, pick a code (e.g. "madeofmobile" for madeofmobile.goatcounter.com),
+     and put the code here. Blank = no counter. */
+  analytics: { goatcounter: "" }
 };
+
+/* Site-wide helper: the visitor counter. */
+(function () {
+  var S = window.STORE;
+  function run() {
+    var gc = S.analytics && String(S.analytics.goatcounter || "").trim();
+    if (gc && /^[a-z0-9-]+$/i.test(gc) && !document.querySelector("script[data-goatcounter]")) {
+      var t = document.createElement("script");
+      t.async = true; t.src = "https://gc.zgo.at/count.js";
+      t.setAttribute("data-goatcounter", "https://" + gc + ".goatcounter.com/count");
+      document.body.appendChild(t);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
