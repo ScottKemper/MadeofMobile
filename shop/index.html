@@ -116,6 +116,7 @@
   <a class="wordmark" href="../shop/" id="brand">Made of Mobile</a>
   <nav class="nav" aria-label="Site">
     <a href="./" aria-current="page">Shop</a>
+    <a href="../claire/">Claire’s</a>
     <a href="../custom/">Custom</a>
     <a href="../contact/">Contact</a>
   </nav>
@@ -308,7 +309,7 @@ function renderDesigns() {
         return `<div class="subgroup" id="${gid}">
           <div class="sub-head">
             <h3>${g.title.toUpperCase()}</h3>
-            <p class="note">${g.note}</p>
+            <p class="note">${g.note}${g.more ? ` <a href="${g.more.href}">${g.more.text} →</a>` : ""}</p>
             ${sp ? `<button type="button" class="btn btn-brass set-btn" data-set="${sp.id}" ${spOpen ? "" : "disabled"}>${spOpen ? `Get all ${sp.count} · ${money(sp.price[spMat])}` : `Set of ${sp.count} · ${money(sp.price[spMat])} · opens soon`}</button>` : ""}
           </div>
           <ul class="designs">${ds.map((d) => designCard(d, full)).join("")}</ul>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claire’s Creations · Made of Mobile</title>
+<meta name="description" content="Claire’s Creations: hand-lettered slate coasters, lamps, kinetic art and 3D-printed decor, designed and finished by Claire in Mobile, Alabama.">
+<meta name="theme-color" content="#17191C">
+<meta property="og:title" content="Claire’s Creations · Made of Mobile">
+<meta property="og:description" content="Hand-lettered coasters, lamps, kinetic art and 3D-printed pieces by Claire.">
+<link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at 85% 10%, rgba(201,162,116,.16), transparent 45%), radial-gradient(circle at 5% 100%, rgba(120,140,170,.10), transparent 40%); }
+  .hero .wrap { position: relative; }
+  .signature { font-family: "Caveat", "Segoe Script", cursive; font-weight: 600; font-size: clamp(30px, 6vw, 44px); color: var(--brass); line-height: 1; margin-top: -2px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .jump a { display: inline-flex; align-items: center; color: var(--ivory); text-decoration: none; border: 1px solid var(--line-2); border-radius: 20px; padding: 9px 16px; font-size: 14px; font-weight: 600; }
+  .jump a:hover { border-color: var(--brass); }
+
+  .cat { margin-top: 26px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+  .cat + .cat { margin-top: 40px; }
+  .cat-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .cat-head p { color: var(--muted); max-width: 620px; }
+  .cat-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .cat-actions .btn { min-height: 44px; font-size: 14px; padding: 0 18px; }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 16px; }
+  .grid.coasters { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 22px 16px; }
+  .coaster-item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .coaster-item .coaster { width: 100%; max-width: 180px; }
+  .coaster-item span { font-weight: 600; font-size: 14px; }
+
+  .piece { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; }
+  .piece-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .piece-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .piece-name { font-weight: 700; font-size: 15px; }
+  .piece-price { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--brass); white-space: nowrap; }
+  .piece-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .piece .btn { margin-top: auto; min-height: 42px; font-size: 14px; }
+  .piece-body .spacer { flex: 1; min-height: 6px; }
+  .chip { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 9px; border-radius: 10px; background: var(--panel-2); color: var(--muted); }
+  .chip.available { background: var(--brass); color: var(--ink); }
+  .chip.sold { background: #3A2A28; color: #E7A08A; }
+
+  /* Photo, or a drawn stand-in until Claire's photo is added */
+  .art { position: relative; aspect-ratio: 1; background: #141618; overflow: hidden; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+  .art .draw { position: absolute; inset: 0; }
+  .art.lamps .draw { background: radial-gradient(ellipse 34% 42% at 50% 46%, rgba(255,196,120,.55), rgba(255,170,90,.12) 60%, transparent 75%), #141618; }
+  .art.lamps .draw::before { content: ""; position: absolute; left: 39%; width: 22%; top: 18%; height: 56%; border-radius: 40% 40% 18% 18%;
+    background: linear-gradient(100deg, rgba(255,236,200,.95), rgba(255,190,110,.85) 45%, rgba(214,140,70,.9)); box-shadow: 0 0 40px rgba(255,180,100,.6); transform: skewX(-6deg); }
+  .art.lamps .draw::after { content: ""; position: absolute; left: 33%; width: 34%; top: 74%; height: 8%; border-radius: 6px; background: #2C2E33; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .art.kinetic .draw { background: radial-gradient(circle at 50% 50%, transparent 0 8%, #141618 8.5%), repeating-radial-gradient(circle at 46% 48%, rgba(237,228,207,.55) 0 1.5px, transparent 2px 9px),
+    repeating-radial-gradient(circle at 54% 52%, rgba(201,162,116,.6) 0 1.5px, transparent 2px 9px), #141618; -webkit-mask: radial-gradient(circle, #000 52%, transparent 53%); mask: radial-gradient(circle, #000 52%, transparent 53%); }
+  .art.prints .draw { background: radial-gradient(ellipse 60% 12% at 50% 84%, rgba(0,0,0,.5), transparent 70%), #141618; }
+  .art.prints .draw::before { content: ""; position: absolute; left: 25%; right: 25%; top: 16%; bottom: 18%; clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: radial-gradient(circle, #FFE08A 0 2px, transparent 2.5px) 0 0 / 22px 26px, radial-gradient(circle, #F29A8A 0 2px, transparent 2.5px) 11px 13px / 22px 26px,
+      repeating-linear-gradient(170deg, #2F7A4A 0 3px, #276A3F 3px 6px); }
+  .art .label { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); }
+
+  .empty { border: 1px dashed var(--line-2); border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; color: var(--muted); }
+  .empty .btn { min-height: 42px; font-size: 14px; }
+
+  .band { margin-top: 48px; border-radius: 22px; padding: 28px 22px; display: flex; flex-direction: column; gap: 12px; }
+  .band .btn { align-self: flex-start; }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../shop/" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../shop/">Shop</a>
+    <a href="./" aria-current="page">Claire’s</a>
+    <a href="../custom/">Custom</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero hero"><div class="wrap">
+    <span class="eyebrow">Designed &amp; made by Claire</span>
+    <h1 id="title">Claire’s Creations</h1>
+    <p class="signature" aria-hidden="true">by Claire</p>
+    <p class="lede" id="intro"></p>
+    <nav class="jump" id="jump" aria-label="Categories"></nav>
+  </div></section>
+
+  <div class="wrap" id="cats"></div>
+
+  <div class="wrap">
+    <section class="band ivory-band" aria-labelledby="askTitle">
+      <span class="eyebrow">One of a kind</span>
+      <h2 id="askTitle">Want something made by Claire?</h2>
+      <p>Most of Claire’s pieces are made in small batches or one at a time. Ask about colors, a custom saying or a piece you saw at an art walk.</p>
+      <a class="btn btn-dark" href="../contact/?topic=claire">Ask Claire</a>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+  <small><a href="../contact/">Questions? Send us a message</a></small>
+</div></footer>
+
+<script src="../assets/store-config.js"></script>
+<script>
+const S = window.STORE, C = S.claire;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = (p) => typeof p === "number" ? "$" + (Number.isInteger(p) ? p : p.toFixed(2)) : (p || "");
+const ask = (name) => `../contact/?topic=claire&about=${encodeURIComponent(name)}`;
+const STATUS = { available: "Available", order: "Made to order", soon: "Coming soon", sold: "One of a kind · sold" };
+
+$("brand").textContent = S.brand;
+$("title").textContent = C.title;
+$("intro").textContent = C.intro;
+$("jump").innerHTML = C.sections.map((s) => `<a href="#${s.id}">${esc(s.name)}</a>`).join("");
+
+// Claire's coasters come straight from the shop's Christmas collection (group "claire").
+function coasters(sec) {
+  const col = S.collections.find((c) => c.groups && c.groups[sec.fromGroup]);
+  if (!col) return "</div>";
+  const g = col.groups[sec.fromGroup];
+  const ds = col.designs.filter((d) => d.group === sec.fromGroup);
+  const sp = g.setPackage && S.packages.find((p) => p.id === g.setPackage);
+  const spMat = sp && Object.keys(sp.price)[0];
+  return `<div class="cat-actions">
+      ${sp ? `<a class="btn btn-brass" href="../shop/#${sec.fromGroup}">Get all ${sp.count} · ${money(sp.price[spMat])}</a>` : ""}
+      <a class="btn btn-line" href="../shop/#${sec.fromGroup}">Buy them one at a time</a>
+    </div></div>
+    <ul class="grid coasters">${ds.map((d) => { const m = d.materials[0]; return `<li class="coaster-item">
+      <div class="coaster bare"><div class="face ${m}"><span class="stand-in" aria-hidden="true">${esc(d.name)}</span>
+        <img src="../images/designs/${d.id}-${m}.webp" alt="${esc(d.name)}, hand-lettered by Claire on ${m}" width="600" height="600" loading="lazy" onerror="this.remove()"></div></div>
+      <span>${esc(d.name)}</span></li>`; }).join("")}</ul>`;
+}
+
+function piece(sec, it) {
+  const st = it.status || "available";
+  const canBuy = st === "available" && it.buy;
+  const btn = st === "sold" ? "" : canBuy
+    ? `<a class="btn btn-brass" href="${esc(it.buy)}">Buy${it.price ? " · " + esc(money(it.price)) : ""}</a>`
+    : `<a class="btn btn-line" href="${ask(it.name)}">${st === "soon" ? "Tell me when it’s ready" : "Ask Claire"}</a>`;
+  return `<li class="piece">
+    <div class="art ${sec.id}"><div class="draw" aria-hidden="true"></div>
+      <img src="../images/claire/${esc(it.id)}.webp" alt="${esc(it.name)} by Claire" loading="lazy" width="800" height="800" onerror="this.remove()"></div>
+    <div class="piece-body">
+      <span class="chip ${st}">${STATUS[st] || esc(st)}</span>
+      <div class="piece-top"><span class="piece-name">${esc(it.name)}</span>${it.price ? `<span class="piece-price">${esc(money(it.price))}</span>` : ""}</div>
+      ${it.note ? `<p class="piece-note">${esc(it.note)}</p>` : ""}
+      <span class="spacer"></span>${btn}
+    </div></li>`;
+}
+
+$("cats").innerHTML = C.sections.map((sec) => `
+  <section class="cat" id="${sec.id}" aria-labelledby="h-${sec.id}">
+    <div class="cat-head">
+      <h2 id="h-${sec.id}">${esc(sec.name)}</h2>
+      ${sec.lede ? `<p>${esc(sec.lede)}</p>` : ""}
+    ${sec.fromGroup ? coasters(sec) : `</div>${(sec.items || []).length
+      ? `<ul class="grid">${sec.items.map((it) => piece(sec, it)).join("")}</ul>`
+      : `<div class="empty"><p>Claire’s first ${esc(sec.name.toLowerCase())} are in the works.</p>
+           <a class="btn btn-line" href="${ask(sec.name)}">Ask about one</a></div>`}`}
+  </section>`).join("");
+</script>
+</body>
+</html>

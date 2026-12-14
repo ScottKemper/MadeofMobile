@@ -98,8 +98,44 @@ window.STORE = {
         { id: "claire-o-holy-night",     name: "O holy night",               materials: ["slate"], group: "claire" },
         { id: "claire-merry-christmas",  name: "Merry Christmas",            materials: ["slate"], group: "claire" }
       ],
-      groups: { claire: { title: "Hand-lettered by Claire", note: "Slate only. Buy them like any coaster, or get the whole set of six.", setPackage: "claireSet" } } }
+      groups: { claire: { title: "Hand-lettered by Claire", note: "Slate only. Buy them like any coaster, or get the whole set of six.", setPackage: "claireSet",
+                         more: { href: "../claire/", text: "See all of Claire’s Creations" } } } }
   ],
+
+  /* ---- Claire's Creations (/claire/) ----------------------------------
+     Claire's own designs, grouped by category. To add a piece, add a line
+     to that category's "items", e.g.
+       { id: "aurora-lamp", name: "Aurora lamp", price: 45, status: "available",
+         note: "Twisted translucent shade, warm white glow.",
+         buy: "https://square.link/u/XXXX" },
+     status: "available" (shows a Buy button when "buy" has a Square link),
+             "order"  (Made to order: Ask Claire button),
+             "soon"   (Coming soon), "sold" (One of a kind, sold).
+     price can be a number (45) or text ("From $30").
+     Photo: images/claire/<id>.webp, square, about 800 px. Until it's
+     there, the page draws a simple stand-in.
+     The Coasters category pulls Claire's hand-lettered designs from the
+     Christmas collection automatically (the "claire" group).            */
+  claire: {
+    title: "Claire’s Creations",
+    intro: "Hand-lettered coasters, glowing lamps, kinetic art and 3D-printed pieces, each one designed and finished by Claire.",
+    sections: [
+      { id: "coasters", name: "Coasters", fromGroup: "claire",
+        lede: "Claire’s hand-lettered Christmas sayings, frosted into natural slate." },
+      { id: "lamps", name: "Lamps",
+        lede: "Printed lamps in Claire’s own shapes and colors, made to glow.",
+        items: [] },
+      { id: "kinetic", name: "Kinetic art",
+        lede: "Pieces that move, spin and play with light.",
+        items: [] },
+      { id: "prints", name: "3D prints",
+        lede: "Small printed decor, finished and decorated by hand.",
+        items: [
+          { id: "mini-trees", name: "Decorated mini trees", status: "soon",
+            note: "Fuzzy printed Christmas trees, each decorated by hand with tiny lights." }
+        ] }
+    ]
+  },
 
   /* Shown under the checkout button. Edit to match how you deliver. */
   fulfillmentNote: "Free pickup in Mobile, or choose shipping at checkout.",
