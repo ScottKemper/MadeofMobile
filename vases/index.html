@@ -1,681 +1,99 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design Your Own Vase or Lamp · Made of Mobile</title>
-<meta name="description" content="Shape your own one-of-a-kind 3D-printed vase or lamp: twist it, stretch it, draw its outline. Made to order in Mobile, Alabama.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamps &amp; vases · Made of Mobile</title>
+<meta name="description" content="Glowing 3D-printed lamps, ring lamps and sculpted vases, made to order in Mobile, Alabama.">
+<meta name="theme-color" content="#17191C">
 <link rel="icon" href="../images/mobile-skyline.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
 <style>
-:root{--bg:#121416;--panel:#1b1e21;--line:#34383c;--ink:#e9e6df;--mute:#9a9a94;--amber:#ffb347;--amber2:#ff8a1f}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-#app{display:flex;height:100vh;min-height:620px}
-#stage{position:relative;flex:1;min-width:0;background:radial-gradient(ellipse at 50% 70%,#2a2118 0%,#121416 70%)}
-#stage canvas{display:block;width:100%;height:100%}
-#title{position:absolute;left:24px;top:18px;pointer-events:none}
-#title h1{margin:0;font-size:22px;letter-spacing:.18em;font-weight:400;text-transform:uppercase}
-#title p{margin:4px 0 0;color:var(--mute);font-size:13px;letter-spacing:.06em}
-#status{position:absolute;left:24px;bottom:18px;font:13px/1.45 system-ui,sans-serif;color:var(--mute);max-width:60%}
-#status b{color:var(--ink);font-weight:600}
-.ok{color:#8fd694}.warn{color:#ffc766}.bad{color:#ff7a6b}
-#panel{width:360px;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:20px 22px 28px;font-family:system-ui,sans-serif}
-h2{font:600 11px system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:20px 0 9px}
-h2:first-child{margin-top:0}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:#25292d;border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:18px;font-size:13px;cursor:pointer}
-.chip:hover{border-color:#5a5f64}
-.chip.on{background:var(--amber);border-color:var(--amber);color:#1a1208;font-weight:600}
-.row{margin:11px 0}
-.row label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
-.row label span{color:var(--amber)}
-input[type=range]{width:100%;accent-color:var(--amber2)}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-button.act{background:#25292d;border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:8px;font-size:13px;cursor:pointer}
-button.act:hover{border-color:#5a5f64}
-button.main{background:var(--amber);border-color:var(--amber);color:#1a1208;font-weight:700;width:100%;padding:13px;font-size:15px;margin-top:10px}
-button.main:disabled{opacity:.45;cursor:not-allowed}
-#code{width:100%;background:#0f1113;border:1px solid var(--line);color:#cfcac0;border-radius:8px;padding:9px;font:12px ui-monospace,Menlo,monospace;resize:none;height:62px}
-#msg{font-size:13px;color:var(--amber);margin-top:8px;min-height:18px}
-.note{font-size:12px;color:var(--mute);line-height:1.5;margin-top:10px}
-#prof{width:100%;height:240px;display:block;background:#0f1113;border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair}
-@media(max-width:820px){
- html,body{height:100%;overflow:hidden}
- #app{flex-direction:column;height:100vh;height:100dvh;min-height:0}
- #stage{height:46dvh;height:46vh;flex:none;position:relative;z-index:2;border-bottom:1px solid var(--line)}
- #panel{width:100%;flex:1;min-height:0;border-left:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
- #title{left:14px;top:10px}#title h1{font-size:15px;letter-spacing:.14em}#title p{display:none}
- #status{left:14px;bottom:8px;max-width:92%;font-size:11.5px;line-height:1.35;text-shadow:0 1px 3px #000}
-}
-
-#siteBack{position:fixed;top:12px;left:12px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:18px;background:rgba(18,20,22,.82);border:1px solid rgba(255,255,255,.14);color:#EDE4CF;font:600 13px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.04em;text-decoration:none;backdrop-filter:blur(6px)}
-#siteBack:hover{border-color:#C9A274;color:#fff}
-#title{top:58px!important}
-@media(max-width:820px){#siteBack{top:8px;left:8px;padding:6px 11px;font-size:12px}}
+  .shop-hero .wrap { display: flex; flex-direction: column; gap: 12px; }
+  .from { font-weight: 700; color: var(--brass); font-size: 15px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .prod { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; scroll-margin-top: 80px; }
+  .prod-img { position: relative; aspect-ratio: 1; background: #0f1012; }
+  .prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .prod-img .tag { position: absolute; left: 10px; top: 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: rgba(23,25,28,.82); color: var(--ivory); }
+  .prod-body { display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 18px; flex: 1; }
+  .prod h3 { font-size: 19px; }
+  .prod .price { font-weight: 700; color: var(--brass); font-size: 15px; }
+  .prod .note { color: var(--muted); font-size: 14px; flex: 1; }
+  .prod-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .prod-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .empty { color: var(--muted); padding: 18px; border: 1px dashed var(--line-2); border-radius: 16px; }
+  .design-band { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); scroll-margin-top: 80px; }
+  @media (max-width: 760px) { .design-band { grid-template-columns: 1fr; } }
+  .design-media { background: #0f1012; aspect-ratio: 1; }
+  .design-media img, .design-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .design-copy { padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .design-copy p, .design-copy li { color: var(--muted); font-size: 15px; }
+  .design-copy ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .small { font-size: 13px; color: var(--muted-2); }
 </style>
 </head>
-<body>
-<a id="siteBack" href="../" aria-label="Back to Made of Mobile">← Made of Mobile</a>
-<div id="app">
-  <div id="stage">
-    <canvas id="c"></canvas>
-    <div id="title"><h1>Design Your Own Vase or Lamp</h1><p>Twist it. Stretch it. Squish it. Make it yours.</p></div>
-    <div id="status"></div>
+<body data-catalog="lamps">
+
+<header class="top"><div class="wrap">
+  <a class="wordmark" href="../" id="brand">Made of Mobile</a>
+  <nav class="nav" aria-label="Site">
+    <a href="../shop/">Shop</a>
+    <a href="../claire/">Claire’s</a>
+    <a href="../custom/">Custom</a>
+    <a href="./" aria-current="page">Lamps</a>
+    <a href="../kinetic/">Kinetic</a>
+    <a href="../contact/">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="page-hero shop-hero"><div class="wrap">
+    <span class="eyebrow">Made to order in Mobile</span>
+    <h1 id="title">Lamps &amp; vases</h1>
+    <p class="lede" id="intro"></p>
+    <p class="from" id="from" hidden></p>
+    <div class="hero-actions"><a class="btn btn-brass" href="#shop">Shop</a><a class="btn btn-line" href="#custom">Design your own</a><a class="btn btn-line" href="../gallery/#vases">Gallery</a></div>
+  </div></section>
+
+  <div class="wrap">
+    <section id="shop" aria-label="Pieces"><ul class="grid" id="grid"></ul>
+      <p class="small" style="margin-top:12px">Pictures are design previews; every piece is printed and finished by hand, so yours will look a little different. “Order this” sends us your pick, and we reply with the price and timing before you pay.</p>
+    </section>
+
+    <section class="design-band" id="custom" aria-labelledby="customTitle">
+      <div class="design-media"><img src="../images/home/lamp.webp" alt="A twisting lamp glowing on a dark table" loading="lazy"></div>
+      <div class="design-copy">
+        <span class="eyebrow">Custom</span>
+        <h2 id="customTitle">Design your own lamp or vase</h2>
+        <p>Pick a shape, then twist it, stretch it, squish it or draw its outline with your finger. Watch it take shape in 3D, and we print exactly what you made.</p>
+        <ul>
+          <li>A vase, a glowing lamp, or a ring of shapes around a center light</li>
+          <li>One piece or a mirrored pair</li>
+          <li>Choose a slate or birch top for the base</li>
+          <li>Send it to us and we reply with the price</li>
+        </ul>
+        <div class="hero-actions"><a class="btn btn-brass" href="design/">Open the lamp &amp; vase designer</a></div>
+      </div>
+    </section>
   </div>
-  <aside id="panel">
-    <div class="chips" id="kindChips" style="margin-bottom:6px"><div class="chip" data-kind="vase">🏺 Vase</div><div class="chip" data-kind="lamp">💡 Lamp</div></div>
-    <div class="note" id="kindNote" style="margin:0 0 10px"></div>
-    <div id="baseSec">
-    <h2>1 · Choose a base</h2>
-    <div class="chips" id="topChips"></div>
-    <div class="chips" id="engWrap" style="margin-top:8px"><div class="chip" data-eng="0">Plain top</div><div class="chip" data-eng="1">Engraved top</div></div>
-    <div class="chips" style="margin-top:8px" id="bshapeChips"></div>
-    <div class="chips" style="margin-top:8px" id="bsizeChips"></div>
-    <div class="chips" style="margin-top:8px" id="bcolChips"></div>
-    </div>
-    <h2 id="h2shape">2 · Start with a shape</h2>
-    <div class="chips" id="shapeChips"></div>
-    <div id="ringWrap">
-      <div class="chips" id="layoutChips" style="margin-top:10px"><div class="chip" data-layout="0">One shade</div><div class="chip" data-layout="1">Ring of shapes around a center light</div></div>
-      <div class="row" id="ringRow" style="display:none;margin-top:8px"><label>How many shapes<span id="v_G"></span></label><input type="range" id="sl_G" min="3" max="12" step="1"></div>
-    </div>
-    <h2 id="h2make">3 · Make it yours</h2>
-    <div class="chips" id="silChips"></div>
-    <div id="profBox" style="display:none;margin:10px 0 4px">
-      <canvas id="prof"></canvas>
-      <div class="chips" id="presetChips" style="margin-top:8px"></div>
-      <div class="row"><label>Points on the profile<span id="v_pn"></span></label><input type="range" id="sl_pn" min="3" max="9" step="1"></div>
-      <div class="note" style="margin:2px 0 6px"><b style="color:var(--amber)">Trace it:</b> draw the outline with your finger anywhere in the box, from the base up to the top, and the points set themselves. Or drag any point to fine-tune: right = wider, up/down = where the bulge sits.</div>
-    </div>
-    <div id="sliders"></div>
-    <div class="btns">
-      <button class="act" id="rand">🎲 Surprise me</button>
-      <button class="act" id="reset">Reset</button>
-      <button class="act" id="lights">💡 Lights: on</button>
-      <button class="act" id="spin">⟳ Spin: on</button>
-    </div>
-    <h2 id="h2set">4 · One lamp or a mirrored pair</h2>
-    <div class="chips" id="setChips"></div>
-    <h2 id="h2yours">5 · Your one-of-a-kind design</h2>
-    <div class="row"><label><span id="nameWhat">Name your lamp</span> / designed by <span style="color:var(--mute)">(optional)</span></label><input type="text" id="dname" maxlength="22" placeholder="Your name" style="width:100%;background:#0f1113;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px;font-size:15px"></div>
-    <textarea id="code" readonly></textarea>
-    <div class="btns">
-      <button class="act" id="copy">Copy design code</button>
-      <button class="act" id="shot">Save preview image</button><button class="act" id="share">Share my design</button>
-    </div>
-    <button class="act main" id="order">Order this design</button>
-    <div class="note" id="fromNote" style="display:none;margin-top:8px;color:#C9A274;font-weight:600"></div>
-    <div id="msg"></div>
-    <div class="btns" id="adminBtns" style="display:none"><button class="act" id="expShade">STL: shade (print upside down, vase mode)</button><button class="act" id="expVase" style="display:none">STL: vase (print upright, vase mode)</button><button class="act" id="expTwin">STL: mirror-image shade</button><button class="act" id="expBase">STL: base frame</button></div>
-    <p class="note">Every lamp is 3D printed to order in translucent filament on a 3D-printed base (or a printed frame holding a slate or birch top, plain or engraved), with a warm low-voltage USB LED. Your design code is saved with your order, so no two lamps are alike. <i>Prototype: preview only, sizes are real-world millimetres.</i></p>
-  </aside>
-</div>
+</main>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
-// ---------- configuration (edit these when you wire it to the site) ----------
-const CFG = {
-  ORDER_URL: "",          // e.g. your Square payment link. Leave "" for prototype mode.
-  PRINT_MAX_H: 230,       // mm, fits the 256 mm bed with margin
-  MAX_LEAN: 55,           // deg from vertical; steeper than this is flagged not printable
-  WARN_LEAN: 42           // deg; above this shows a caution
-};
 
-const TOPS = {
-  integrated:{label:"Built into the shape (no separate base)"},
-  printed:{label:"Fully 3D printed"},
-  slate:  {label:"Printed frame + slate top", color:0x3b3f43, rough:.95},
-  birch:  {label:"Printed frame + birch top", color:0xd9b98a, rough:.8}
-};
-const BSHAPES = {round:"Round", square:"Square", hex:"Hexagon", tri:"Triangle"};
-const TRI_R = 0.75; // triangle base: circumradius = 0.75 x size (incircle diameter = 0.75 x size)
-const inrOf=(k,size)=>k==="tri"?size*TRI_R/2:size/2;
-const insSize=(k,size)=>k==="tri"?(inrOf(k,size)-8)/(TRI_R/2):size-16;
-const BSIZES  = {110:"Small · 110 mm",130:"Medium · 130 mm",150:"Large · 150 mm"};
-const BCOLS   = {black:{label:"Black",c:0x202224}, white:{label:"White",c:0xe8e6e0}, brown:{label:"Dark brown",c:0x4a3322}};
-const SHAPES = {
-  triangle:{label:"Triangle", n:3},
-  square:  {label:"Square",   n:4},
-  hexagon: {label:"Hexagon",  n:6},
-  round:   {label:"Round",    n:0},
-  petal:   {label:"Petal",    petal:4},
-  star:    {label:"Star",     star:5}
-};
-const SL = [ // key,label,min,max,step,unit
-  ["H","Height",80,CFG.PRINT_MAX_H,2,"mm"],
-  ["W","Width",30,95,1,"mm"],
-  ["S","Squish (flatten ↔ widen)",40,140,1,"%"],
-  ["T","Twist",-540,540,5,"°"],
-  ["V","Reverse the twist at this height (100 = never)",10,100,1,"%"],
-  ["P","Taper (wide top ↔ narrow top)",-40,80,1,"%"],
-  ["B","S-curve bend",-40,40,1,"%"],
-  ["C","Corner softness",0,100,1,"%"],
-  ["R","Ribs",0,24,1,""],
-  ["D","Rib depth",0,14,1,"%"]
-];
-const DEF = {kind:"vase",G:0,name:"",prof:null,V:100,set:0,btop:"slate",eng:1,bshape:"round",bsize:130,bcol:"black",shape:"triangle",H:180,W:70,S:100,T:180,P:0,B:0,C:25,R:12,D:6};
-let st = Object.assign({},DEF);
-let lightsOn = true;
+<footer class="foot"><div class="wrap">
+  <span class="tag">DISCOVER · COLLECT · BELONG</span>
+  <nav class="foot-links" aria-label="More">
+    <a href="../">Home</a><a href="../shop/">Shop</a><a href="../claire/">Claire’s Creations</a><a href="../custom/">Custom</a><a href="../gallery/">Gallery</a><a href="../contact/">Contact</a><a href="../terms/">Terms &amp; returns</a>
+  </nav>
+  <small>Made in Mobile, Alabama · Payments are processed securely by Square.</small>
+</div></footer>
 
-// ---------- three.js scene ----------
-const canvas = document.getElementById("c");
-const renderer = new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38,1,1,3000);
-camera.position.set(260,190,330);
-const controls = new THREE.OrbitControls(camera,canvas);
-controls.target.set(0,95,0); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.4;
-controls.minDistance=150; controls.maxDistance=800; controls.maxPolarAngle=Math.PI*0.52;
-scene.add(new THREE.AmbientLight(0x6a6258,.7));
-const key = new THREE.DirectionalLight(0xfff0dd,.55); key.position.set(200,300,150); scene.add(key);
-const glow = new THREE.PointLight(0xffa640,1.6,520,1.4); const lamp1=new THREE.Group(), lamp2=new THREE.Group(); scene.add(lamp1,lamp2); lamp1.add(glow);
-const glow2=glow.clone(); lamp2.add(glow2);
-const table = new THREE.Mesh(new THREE.CircleGeometry(900,64),new THREE.MeshStandardMaterial({color:0x1a1613,roughness:.9}));
-table.rotation.x=-Math.PI/2; table.position.y=-0.5; scene.add(table);
-const pool = new THREE.Mesh(new THREE.CircleGeometry(160,64),new THREE.MeshBasicMaterial({map:radialTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-pool.rotation.x=-Math.PI/2; pool.position.y=0.2; lamp1.add(pool); const pool2=pool.clone(); lamp2.add(pool2);
-function radialTex(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");const r=g.createRadialGradient(128,128,0,128,128,128);r.addColorStop(0,"rgba(255,160,60,.55)");r.addColorStop(1,"rgba(255,160,60,0)");g.fillStyle=r;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)}
-
-const BASE_H = 14, INSERT_T = 6, INSET = 3;
-let baseMesh, baseMesh2, shadeMesh, shadeMesh2;
-const shadeMat = new THREE.MeshPhongMaterial({color:0xffe2b0,emissive:0xff9a2a,emissiveIntensity:.5,transparent:true,opacity:.93,side:THREE.DoubleSide,shininess:40,flatShading:false});
-
-function profile(shapeKey,th,soft){
-  const s=SHAPES[shapeKey];
-  if(s.n>=3){ const a=2*Math.PI/s.n; let m=((th%a)+a)%a-a/2; const r=Math.cos(Math.PI/s.n)/Math.cos(m); return r+(1-r)*soft/100*1.0; }
-  if(s.petal){ return (1+0.24*Math.cos(s.petal*th))/1.24; }
-  if(s.star){ const k=0.35+0.65*(soft/100); return (1-k*0.5*(1-Math.cos(s.star*th))*0.62); }
-  return 1;
-}
-
-const NV=160, NA=192;
-// ----- ring lamp: G separate columns of the chosen shape around a center light post -----
-const RING_GAP=6, POST_R=7;
-const ringOn=()=>st.kind!=="vase"&&st.G>=3;
-function ringR(W){ const half=W*Math.max(1,st.S/100)/2; return Math.max((half+RING_GAP/2)/Math.sin(Math.PI/st.G), half+POST_R+RING_GAP); }
-const shadeY0=()=>st.btop==="integrated"?0:BASE_H+(st.btop==="printed"?0:INSERT_T-INSET);
-const FOOT_PROFILE=[[0,.5],[.07,.5],[.3,.95],[.55,1],[.8,.9],[1,.82]]; // short narrow foot that flares into the body, like a vase
-// ----- custom silhouette profile: points [t (0 base .. 1 top), m (0.15..1 of the width)], smooth monotone-cubic curve -----
-function pchip(pts){
-  const n=pts.length, x=pts.map(p=>p[0]), y=pts.map(p=>p[1]), h=[], d=[], m=new Array(n);
-  for(let i=0;i<n-1;i++){h[i]=Math.max(x[i+1]-x[i],1e-6); d[i]=(y[i+1]-y[i])/h[i]}
-  if(n===2){m[0]=m[1]=d[0]}
-  else{
-    for(let i=1;i<n-1;i++){ if(d[i-1]*d[i]<=0)m[i]=0; else{const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1]; m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])} }
-    const end=(h0,h1,d0,d1)=>{let v=((2*h0+h1)*d0-h0*d1)/(h0+h1); if(Math.sign(v)!==Math.sign(d0))v=0; else if(Math.sign(d0)!==Math.sign(d1)&&Math.abs(v)>3*Math.abs(d0))v=3*d0; return v};
-    m[0]=end(h[0],h[1],d[0],d[1]); m[n-1]=end(h[n-2],h[n-3],d[n-2],d[n-3]);
-  }
-  return t=>{ let i=0; while(i<n-2&&t>x[i+1])i++; const u=(t-x[i])/h[i], u2=u*u, u3=u2*u;
-    return (2*u3-3*u2+1)*y[i]+(u3-2*u2+u)*h[i]*m[i]+(-2*u3+3*u2)*y[i+1]+(u3-u2)*h[i]*m[i+1]; };
-}
-const PRESETS={Barrel:[[0,.7],[.5,1],[1,.7]],Gourd:[[0,.62],[.3,1],[.5,.64],[.75,.8],[1,.72]],Hourglass:[[0,.9],[.5,.5],[1,.9]],Vase:[[0,.55],[.4,1],[.75,.72],[1,.88]],Flare:[[0,.45],[1,1]]};
-function resample(anchors,N){const f=pchip(anchors);return [...Array(N)].map((_,i)=>{const t=i/(N-1);return [Math.round(t*100)/100,Math.round(Math.min(1,Math.max(.15,f(t)))*100)/100]})}
-// Ring positions for the current design. y runs from y0 (open rim) to y0+H (closed top).
-function computeRings(y0,mir){
-  const {H,W,S,T,P,B,C,R,D,V}=st, shape=st.shape, vp=V/100;
-  // twist angle per ring: turns one way up to the reversal height, then smoothly back the other way (slope never exceeds the Twist setting)
-  const pf=st.prof?pchip(st.prof):null;
-  const phi=new Float32Array(NV+1); if(V>=100){for(let i=0;i<=NV;i++)phi[i]=T*i/NV} else { let a=0; for(let i=1;i<=NV;i++){ const tm=(i-0.5)/NV; a+=Math.tanh((vp-tm)/0.07)/NV; phi[i]=T*a } }
-  const sq=S/100, rad=W/2;
-  const pos=new Float32Array((NV+1)*NA*3);
-  let maxLean=0,maxX=0; const prev=new Float32Array(NA*2);
-  for(let i=0;i<=NV;i++){
-    const t=i/NV, ph=phi[i]*Math.PI/180, cp=Math.cos(ph), sp=Math.sin(ph);
-    const sc=(pf?Math.min(1.1,Math.max(.1,pf(t))):1-(P/100)*t), bend=(B/100)*H*0.28*Math.sin(2*Math.PI*t);
-    for(let j=0;j<NA;j++){
-      const th=j/NA*2*Math.PI;
-      const r=profile(shape,th,C)*rad*sc*(1+(D/100)*Math.cos(R*th));
-      const x0=r*Math.cos(th), z0=r*Math.sin(th)*sq;
-      let x=x0*cp-z0*sp+bend; const z=x0*sp+z0*cp; if(mir)x=-x;
-      const k=(i*NA+j)*3; pos[k]=x; pos[k+1]=y0+t*H; pos[k+2]=z;
-      if(i>0){ const lean=Math.atan(Math.hypot(x-prev[j*2],z-prev[j*2+1])/(H/NV))*180/Math.PI; if(lean>maxLean)maxLean=lean; }
-      prev[j*2]=x; prev[j*2+1]=z;
-      if(i===NV && Math.abs(x)>maxX) maxX=Math.abs(x);
-    }
-  }
-  let tc=0; for(let j=0;j<NA;j++)tc+=pos[(NV*NA+j)*3]; const footR=(pf?pf(0):1)*rad*Math.max(1,sq);
-  return {pos,maxLean,maxX,topOff:Math.abs(tc/NA),footR};
-}
-function shadeGeo(y0,mir){
-  const H=st.H;
-  const {pos:ring,maxLean,maxX,topOff,footR}=computeRings(y0,mir);
-  const pos=new Float32Array(ring.length+3); pos.set(ring);
-  const idx=[]; let area=0;
-  for(let i=0;i<NV;i++)for(let j=0;j<NA;j++){
-    const a=i*NA+j,b=i*NA+(j+1)%NA,c=(i+1)*NA+j,d=(i+1)*NA+(j+1)%NA;
-    idx.push(a,c,b, b,c,d);
-  }
-  const vase=st.kind==="vase", capRing=vase?0:NV;          // lamp: closed top; vase: closed bottom, open top
-  const ci=(NV+1)*NA; let cx=0,cz=0; for(let j=0;j<NA;j++){cx+=pos[(capRing*NA+j)*3];cz+=pos[(capRing*NA+j)*3+2]}
-  pos[ci*3]=cx/NA; pos[ci*3+1]=y0+(vase?0:H); pos[ci*3+2]=cz/NA;
-  for(let j=0;j<NA;j++) idx.push(capRing*NA+j, capRing*NA+(j+1)%NA, ci);
-  for(let q=0;q<idx.length;q+=3){
-    const a=idx[q]*3,b=idx[q+1]*3,c=idx[q+2]*3;
-    const ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2];
-    area+=0.5*Math.hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx);
-  }
-  const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
-  return {g,maxLean,maxX,area,topOff,footR};
-}
-const ringGroups=[new THREE.Group(),new THREE.Group()]; lamp1.add(ringGroups[0]); lamp2.add(ringGroups[1]);
-const postMat=new THREE.MeshPhongMaterial({color:0xfff1d6,emissive:0xffb050,emissiveIntensity:.9});
-function fillRing(gr,geo,y0){
-  gr.children.slice().forEach(c=>gr.remove(c));
-  if(!ringOn())return;
-  const R=ringR(st.W);
-  for(let k=0;k<st.G;k++){ const a=k*2*Math.PI/st.G; const mm=new THREE.Mesh(geo,shadeMat); mm.position.set(R*Math.cos(a),0,R*Math.sin(a)); mm.rotation.y=-a; gr.add(mm); }
-  const post=new THREE.Mesh(new THREE.CylinderGeometry(POST_R-2,POST_R-1,st.H*0.8,24),postMat); post.position.y=y0+st.H*0.4; gr.add(post);
-}
-function buildShade(){
-  const y0=shadeY0(), H=st.H;
-  const m=shadeGeo(y0,st.set===1);
-  if(shadeMesh){shadeMesh.geometry.dispose();shadeMesh.geometry=m.g}else{shadeMesh=new THREE.Mesh(m.g,shadeMat);lamp1.add(shadeMesh)}
-  if(!shadeMesh2){shadeMesh2=new THREE.Mesh(new THREE.BufferGeometry(),shadeMat);lamp2.add(shadeMesh2)}
-  if(st.set===2){ shadeMesh2.geometry.dispose(); shadeMesh2.geometry=shadeGeo(y0,true).g }
-  const ring=ringOn(); shadeMesh.visible=shadeMesh2.visible=!ring;
-  fillRing(ringGroups[0],shadeMesh.geometry,y0); fillRing(ringGroups[1],st.set===2?shadeMesh2.geometry:shadeMesh.geometry,y0);
-  postMat.emissiveIntensity=lightsOn?.9:0; postMat.color.set(lightsOn?0xfff1d6:0xd8cfc0);
-  if(ring){ m.ringEdge=m.maxX+ringR(st.W); m.area*=st.G; }
-  glow.position.set(0,y0+H*0.45,0); glow2.position.copy(glow.position);
-  return m;
-}
-function layoutLamps(){
-  const pair=st.set===2, gap=(st.btop==="integrated"?st.W*1.2:st.bsize*(st.bshape==="tri"?1.45:1.0))+40;
-  lamp1.position.x=pair?-gap/2:0; lamp2.position.x=pair?gap/2:0; lamp2.visible=pair;
-  const y0=shadeY0();
-  controls.target.set(0,y0+st.H*0.45,0);
-  const need=pair?1.7:1; controls.maxDistance=800*need;
-  if(layoutLamps.pair!==pair){ camera.position.set(camera.position.x*(pair?1.6:1/1.6),camera.position.y*(pair?1.2:1/1.2),camera.position.z*(pair?1.6:1/1.6)); layoutLamps.pair=pair }
-}
-
-// ---------- STL export (for printing; opened with ?admin) ----------
-const WALL=0.8, CAP=1.2;
-function stlBlob(tris){ // tris: array of 9-number arrays, z-up mm
-  const n=tris.length, buf=new ArrayBuffer(84+n*50), dv=new DataView(buf);
-  const hdr="Made of Mobile lamp "+encode(); for(let i=0;i<80;i++)dv.setUint8(i,i<hdr.length?hdr.charCodeAt(i)&127:32);
-  dv.setUint32(80,n,true); let o=84;
-  for(const t of tris){
-    const ux=t[3]-t[0],uy=t[4]-t[1],uz=t[5]-t[2],vx=t[6]-t[0],vy=t[7]-t[1],vz=t[8]-t[2];
-    let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx; const l=Math.hypot(nx,ny,nz)||1; nx/=l;ny/=l;nz/=l;
-    [nx,ny,nz].forEach((v,k)=>dv.setFloat32(o+k*4,v,true)); o+=12;
-    for(let k=0;k<9;k++){dv.setFloat32(o,t[k],true);o+=4}
-    dv.setUint16(o,0);o+=2;
-  }
-  return new Blob([buf],{type:"model/stl"});
-}
-function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-// Shade: closed thin-wall shell, printed upside down (closed top on the bed, open rim up), ready for spiral-vase mode.
-function shadeTris(mir){
-  const H=st.H, {pos}=computeRings(0,mir);
-  const O=(i,j)=>{const k=(i*NA+(j%NA))*3;return [pos[k],pos[k+1],pos[k+2]]};
-  // inward offset toward each ring's centroid
-  const cen=[]; for(let i=0;i<=NV;i++){let x=0,z=0;for(let j=0;j<NA;j++){x+=pos[(i*NA+j)*3];z+=pos[(i*NA+j)*3+2]}cen.push([x/NA,z/NA])}
-  const I=(i,j)=>{const p=O(i,j),c=cen[i];let dx=p[0]-c[0],dz=p[2]-c[1];const l=Math.hypot(dx,dz)||1;const f=Math.max(0,1-WALL/l);
-    return [c[0]+dx*f, i===NV?H-CAP:p[1], c[1]+dz*f]};
-  const tris=[];
-  const T=(a,b,c)=>tris.push([a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]]);
-  const topO=[cen[NV][0],H,cen[NV][1]], topI=[cen[NV][0],H-CAP,cen[NV][1]];
-  for(let i=0;i<NV;i++)for(let j=0;j<NA;j++){
-    T(O(i,j),O(i+1,j),O(i,j+1)); T(O(i,j+1),O(i+1,j),O(i+1,j+1));      // outer, faces outward
-    T(I(i,j),I(i,j+1),I(i+1,j)); T(I(i,j+1),I(i+1,j+1),I(i+1,j));      // inner, faces the cavity
-  }
-  for(let j=0;j<NA;j++){
-    T(O(NV,j+1),O(NV,j),topO);                                          // outer top cap
-    T(I(NV,j),I(NV,j+1),topI);                                          // inner ceiling
-    T(O(0,j),O(0,j+1),I(0,j+1)); T(O(0,j),I(0,j+1),I(0,j));            // open rim, faces down
-  }
-  // rotate to print orientation: X=x, Y=z, Z=H-y (proper rotation, cap down)
-  const out=tris.map(t=>[t[0],t[2],H-t[1], t[3],t[5],H-t[4], t[6],t[8],H-t[7]]);
-  return mir?out.map(t=>[t[0],t[1],t[2],t[6],t[7],t[8],t[3],t[4],t[5]]):out;
-}
-function polyPts(kind,size){
-  if(kind==="square"){const h=size/2;return [[-h,-h],[h,-h],[h,h],[-h,h]]}
-  if(kind==="tri"){const R=size*TRI_R;return [0,1,2].map(i=>{const p=Math.PI/2+i*2*Math.PI/3;return [R*Math.cos(p),R*Math.sin(p)]})}
-  if(kind==="hex"){const R=size/2/Math.cos(Math.PI/6);return [...Array(6)].map((_,i)=>[R*Math.cos(Math.PI/6+i*Math.PI/3+Math.PI/6),R*Math.sin(Math.PI/6+i*Math.PI/3+Math.PI/6)])}
-  const N=128;return [...Array(N)].map((_,i)=>[size/2*Math.cos(i/N*2*Math.PI),size/2*Math.sin(i/N*2*Math.PI)]);
-}
-// Base frame: solid prism, with a pocket for the slate/birch top when one is chosen.
-function baseTris(){
-  if(st.btop==="integrated")return [];
-  const A=polyPts(st.bshape,st.bsize), n=A.length, tris=[];
-  const T=(a,b,c)=>tris.push([...a,...b,...c]);
-  const pt=(p,z)=>[p[0],p[1],z];
-  const hasPocket=st.btop!=="printed";
-  const kk=(inrOf(st.bshape,st.bsize)-8+0.25)/inrOf(st.bshape,st.bsize);
-  const B=hasPocket?A.map(p=>[p[0]*kk,p[1]*kk]):null, zf=BASE_H-INSET;
-  for(let i=0;i<n;i++){
-    const j=(i+1)%n;
-    T(pt(A[i],0),pt(A[j],BASE_H),pt(A[i],BASE_H)); T(pt(A[i],0),pt(A[j],0),pt(A[j],BASE_H)); // outer wall
-    T([0,0,0],pt(A[j],0),pt(A[i],0));                                                           // bottom (fan; convex shapes)
-    if(hasPocket){
-      T(pt(A[i],BASE_H),pt(A[j],BASE_H),pt(B[j],BASE_H)); T(pt(A[i],BASE_H),pt(B[j],BASE_H),pt(B[i],BASE_H)); // rim
-      T(pt(B[i],BASE_H),pt(B[j],BASE_H),pt(B[j],zf)); T(pt(B[i],BASE_H),pt(B[j],zf),pt(B[i],zf));             // pocket wall
-      T([0,0,zf],pt(B[i],zf),pt(B[j],zf));                                                                    // pocket floor
-    } else T([0,0,BASE_H],pt(A[i],BASE_H),pt(A[j],BASE_H));
-  }
-  return tris;
-}
-
-function prismGeo(kind,size,h){
-  if(kind==="round") return new THREE.CylinderGeometry(size/2,size/2,h,96);
-  if(kind==="tri"){ const R=size*TRI_R; return new THREE.CylinderGeometry(R,R,h,3); }
-  if(kind==="hex"){ const R=size/2/Math.cos(Math.PI/6); const g=new THREE.CylinderGeometry(R,R,h,6); g.rotateY(Math.PI/6); return g; }
-  const bx=new THREE.BoxGeometry(size,h,size,1,1,1); return bx;
-}
-function engraveTex(kind,top){
-  const c=document.createElement("canvas"); c.width=c.height=512; const g=c.getContext("2d");
-  g.strokeStyle=top==="slate"?"#b9bcbe":"#6b4a26"; g.fillStyle=g.strokeStyle; g.lineWidth=5;
-  const m=kind==="round"?230:kind==="hex"?226:236;
-  if(kind==="round"){ g.beginPath();g.arc(256,256,m,0,7);g.stroke(); g.lineWidth=2.5;g.beginPath();g.arc(256,256,m-14,0,7);g.stroke(); }
-  else if(kind==="tri"){ for(const [r,w] of [[238,5],[224,2.5]]){g.lineWidth=w;g.beginPath();for(let i=0;i<3;i++){const a=Math.PI/2+i*2*Math.PI/3;g.lineTo(256+r*Math.cos(a),256+r*Math.sin(a))}g.closePath();g.stroke()} }
-  else if(kind==="hex"){ for(const [r,w] of [[m,5],[m-14,2.5]]){g.lineWidth=w;g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3,R=r/Math.cos(Math.PI/6)*0.88;g.lineTo(256+R*Math.cos(a),256+R*Math.sin(a))}g.closePath();g.stroke()} }
-  else { g.strokeRect(256-m,256-m,m*2,m*2); g.lineWidth=2.5; g.strokeRect(256-m+14,256-m+14,(m-14)*2,(m-14)*2); }
-  // small star + text near the front edge
-  const sx=256,sy=kind==="tri"?380:455; g.beginPath(); for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?7:16;g.lineTo(sx+r*Math.cos(a),sy+r*Math.sin(a))} g.closePath(); g.fill();
-  if(kind!=="tri"){ g.font="600 26px Georgia"; g.textAlign="center"; g.fillText("MADE OF MOBILE",256,420); }
-  const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t;
-}
-function makeBase(){
-  const g=new THREE.Group();
-  if(st.btop==="integrated")return g;
-  const size=st.bsize, col=BCOLS[st.bcol].c;
-  const frame=new THREE.Mesh(prismGeo(st.bshape,size,BASE_H),new THREE.MeshStandardMaterial({color:col,roughness:.65}));
-  frame.position.y=BASE_H/2; g.add(frame);
-  if(st.btop!=="printed"){
-    const isz=insSize(st.bshape,size), T=TOPS[st.btop];
-    const ins=new THREE.Mesh(prismGeo(st.bshape,isz,INSERT_T),new THREE.MeshStandardMaterial({color:T.color,roughness:T.rough}));
-    ins.position.y=BASE_H+INSERT_T/2-INSET; g.add(ins);
-    if(st.eng){
-      const ps=st.bshape==="tri"?isz*TRI_R*2:isz;
-      const pl=new THREE.Mesh(new THREE.PlaneGeometry(ps,ps),new THREE.MeshBasicMaterial({map:engraveTex(st.bshape,st.btop),transparent:true,depthWrite:false}));
-      pl.rotation.x=-Math.PI/2; pl.position.y=BASE_H+INSERT_T-INSET+0.06; g.add(pl);
-    }
-  }
-  return g;
-}
-// Vase: closed thin-wall shell printed upright (floor on the bed, open rim up), ready for spiral-vase mode.
-function vaseTris(mir){
-  const H=st.H, {pos}=computeRings(0,mir);
-  const O=(i,j)=>{const k=(i*NA+(j%NA))*3;return [pos[k],pos[k+1],pos[k+2]]};
-  const cen=[]; for(let i=0;i<=NV;i++){let x=0,z=0;for(let j=0;j<NA;j++){x+=pos[(i*NA+j)*3];z+=pos[(i*NA+j)*3+2]}cen.push([x/NA,z/NA])}
-  const I=(i,j)=>{const p=O(i,j),c=cen[i];let dx=p[0]-c[0],dz=p[2]-c[1];const l=Math.hypot(dx,dz)||1;const f=Math.max(0,1-WALL/l);
-    return [c[0]+dx*f, i===0?CAP:p[1], c[1]+dz*f]};
-  const tris=[]; const T=(a,b,c)=>tris.push([a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]]);
-  const botO=[cen[0][0],0,cen[0][1]], botI=[cen[0][0],CAP,cen[0][1]];
-  for(let i=0;i<NV;i++)for(let j=0;j<NA;j++){
-    T(O(i,j),O(i+1,j),O(i,j+1)); T(O(i,j+1),O(i+1,j),O(i+1,j+1));      // outer wall
-    T(I(i,j),I(i,j+1),I(i+1,j)); T(I(i,j+1),I(i+1,j+1),I(i+1,j));      // inner wall
-  }
-  for(let j=0;j<NA;j++){
-    T(O(0,j),O(0,j+1),botO);                                            // outer bottom, faces down
-    T(I(0,j+1),I(0,j),botI);                                            // inner floor, faces up
-    T(O(NV,j),I(NV,j),I(NV,j+1)); T(O(NV,j),I(NV,j+1),O(NV,j+1));      // open rim, faces up
-  }
-  // to print orientation (z up): X=x, Y=-z, Z=y (a proper rotation)
-  const out=tris.map(t=>[t[0],-t[2],t[1], t[3],-t[5],t[4], t[6],-t[8],t[7]]);
-  return mir?out.map(t=>[t[0],t[1],t[2],t[6],t[7],t[8],t[3],t[4],t[5]]):out;
-}
-function buildBase(){
-  for(const [m,l] of [[baseMesh,lamp1],[baseMesh2,lamp2]]) if(m){ m.traverse(o=>{if(o.geometry)o.geometry.dispose()}); l.remove(m) }
-  baseMesh=makeBase(); lamp1.add(baseMesh);
-  baseMesh2=makeBase(); lamp2.add(baseMesh2);
-}
-
-// ---------- UI ----------
-const $=id=>document.getElementById(id);
-function limitW(){ const integ=st.btop==="integrated"; const lim=integ?120:2*inrOf(st.bshape,st.bsize)-22; const m=Math.max(1,st.S/100); let maxW=Math.floor(lim/m);
-  if(ringOn()){ const edge=inrOf(st.bshape,st.bsize)-11; maxW=20; for(let w=20;w<=95;w++){ if(ringR(w)+w*m/2<=edge)maxW=w; } } const el=$("sl_W"); if(el){el.min=ringOn()?18:30; if(!ringOn()&&st.W<30)st.W=30; el.max=Math.min(integ?120:95,maxW)} if(st.W>maxW){st.W=maxW} }
-function makeUI(){
-  $("topChips").innerHTML=Object.entries(TOPS).map(([k,v])=>`<div class="chip" data-top="${k}">${v.label}</div>`).join("")+`<div class="chip" style="opacity:.45;cursor:not-allowed" title="Coming soon">Stainless steel · coming soon</div>`;
-  $("bshapeChips").innerHTML=Object.entries(BSHAPES).map(([k,v])=>`<div class="chip" data-bshape="${k}">${v}</div>`).join("");
-  $("silChips").innerHTML=`<div class="chip" data-sil="0">Straight (use Taper)</div><div class="chip" data-sil="1">Draw my own profile</div>`;
-  $("presetChips").innerHTML=Object.keys(PRESETS).map(k=>`<div class="chip" data-preset="${k}">${k}</div>`).join("");
-  document.querySelectorAll("[data-sil]").forEach(e=>e.onclick=()=>{ if(e.dataset.sil==="0")st.prof=null; else if(!st.prof)st.prof=resample(PRESETS.Gourd,6); update()});
-  document.querySelectorAll("[data-preset]").forEach(e=>e.onclick=()=>{st.prof=resample(PRESETS[e.dataset.preset],st.prof?st.prof.length:6);update()});
-  $("sl_pn").oninput=e=>{ if(st.prof){st.prof=resample(st.prof,+e.target.value);update()} };
-  $("setChips").innerHTML=[["0","Single lamp"],["1","Mirror image"],["2","Matching pair"]].map(([k,v])=>`<div class="chip" data-set="${k}">${v}</div>`).join("");
-  $("bsizeChips").innerHTML=Object.entries(BSIZES).map(([k,v])=>`<div class="chip" data-bsize="${k}">${v}</div>`).join("");
-  $("bcolChips").innerHTML=Object.entries(BCOLS).map(([k,v])=>`<div class="chip" data-bcol="${k}">Frame: ${v.label}</div>`).join("");
-  $("shapeChips").innerHTML=Object.entries(SHAPES).map(([k,v])=>`<div class="chip" data-shape="${k}">${v.label}</div>`).join("");
-  $("sliders").innerHTML=SL.map(([k,l,mn,mx,sp,u])=>`<div class="row"><label>${l}<span id="v_${k}"></span></label><input type="range" id="sl_${k}" min="${mn}" max="${mx}" step="${sp}"></div>`).join("");
-  document.querySelectorAll("[data-top]").forEach(e=>e.onclick=()=>{ if(e.dataset.top==="integrated"&&ringOn())return; if(e.dataset.top==="integrated"&&!st.prof)st.prof=FOOT_PROFILE.map(p=>p.slice()); st.btop=e.dataset.top;update()});
-  document.querySelectorAll("[data-set]").forEach(e=>e.onclick=()=>{st.set=+e.dataset.set;update()});
-  document.querySelectorAll("[data-eng]").forEach(e=>e.onclick=()=>{st.eng=+e.dataset.eng;update()});
-  document.querySelectorAll("[data-bshape]").forEach(e=>e.onclick=()=>{st.bshape=e.dataset.bshape;update()});
-  document.querySelectorAll("[data-bsize]").forEach(e=>e.onclick=()=>{st.bsize=+e.dataset.bsize;update()});
-  document.querySelectorAll("[data-bcol]").forEach(e=>e.onclick=()=>{st.bcol=e.dataset.bcol;update()});
-  document.querySelectorAll("[data-shape]").forEach(e=>e.onclick=()=>{st.shape=e.dataset.shape;update()});
-  SL.forEach(([k])=>{$("sl_"+k).oninput=e=>{st[k]=+e.target.value;update(true)}});
-  document.querySelectorAll("[data-kind]").forEach(e=>e.onclick=()=>setKind(e.dataset.kind));
-  document.querySelectorAll("[data-layout]").forEach(e=>e.onclick=()=>{
-    if(e.dataset.layout==="1"){ if(st.G<3)st.G=6; if(st.btop==="integrated")st.btop="slate"; if(st.W>40)st.W=34; if(st.bsize<150)st.bsize=150; } else st.G=0;
-    update(); });
-  $("sl_G").oninput=e=>{st.G=+e.target.value;update(true)};
-}
-function setKind(k){
-  st.kind=k;
-  if(k==="vase"){ st.btop="integrated"; lightsOn=false; st.G=0; }
-  else { if(st.btop==="integrated"&&!setKind.wasLamp) st.btop="slate"; lightsOn=true; }
-  setKind.wasLamp=k==="lamp"; $("lights").textContent="💡 Lights: "+(lightsOn?"on":"off"); update();
-}
-function syncUI(){
-  limitW();
-  const vase=st.kind==="vase", W1=vase?"vase":"lamp";
-  document.querySelectorAll("[data-kind]").forEach(e=>e.classList.toggle("on",e.dataset.kind===st.kind));
-  $("kindNote").textContent=vase?"A vase stands on its own: open at the top, solid floor, no light.":"A lamp glows from a warm LED inside, on a base you choose.";
-  $("baseSec").style.display=vase?"none":"";
-  $("ringWrap").style.display=vase?"none":"";
-  document.querySelectorAll("[data-layout]").forEach(e=>e.classList.toggle("on",e.dataset.layout===(ringOn()?"1":"0")));
-  $("ringRow").style.display=ringOn()?"":"none"; if(ringOn()){$("sl_G").value=st.G;$("v_G").textContent=st.G}
-  document.querySelectorAll('[data-top="integrated"]').forEach(e=>e.style.display=ringOn()?"none":"");
-  $("lights").style.display=vase?"none":"";
-  const n=vase?1:2; $("h2shape").textContent=n+" · Start with a shape"; $("h2make").textContent=(n+1)+" · Make it yours"; $("h2set").textContent=(n+2)+" · One "+W1+" or a mirrored pair";
-  if($("h2yours"))$("h2yours").textContent=(n+3)+" · Your one-of-a-kind design";
-  $("nameWhat").textContent="Name your "+W1;
-  document.querySelectorAll("[data-set]").forEach(e=>{e.textContent={"0":"Single "+W1,"1":"Mirror image","2":"Matching pair"}[e.dataset.set]});
-  if($("expShade")) $("expShade").textContent=ringOn()?`STL: one ${SHAPES[st.shape].label.toLowerCase()} column (print ${st.G}×)`:"STL: shade (print upside down, vase mode)";
-  if($("expVase")){$("expVase").style.display=vase?"":"none";$("expShade").style.display=vase?"none":"";$("expTwin").textContent=vase?"STL: mirror-image vase":"STL: mirror-image shade";$("expBase").style.display=vase?"none":""}
-  const on=(sel,key,val)=>document.querySelectorAll(sel).forEach(e=>e.classList.toggle("on",String(e.dataset[key])===String(val)));
-  on("[data-set]","set",st.set); on("[data-top]","top",st.btop); on("[data-eng]","eng",st.eng); on("[data-bshape]","bshape",st.bshape); on("[data-bsize]","bsize",st.bsize); on("[data-bcol]","bcol",st.bcol);
-  document.querySelectorAll("[data-bsize]").forEach(e=>{const z=+e.dataset.bsize,n={110:"Small",130:"Medium",150:"Large"}[z];e.textContent=st.bshape==="tri"?`${n} · ${Math.round(z*TRI_R*1.732)} mm sides`:`${n} · ${z} mm`});
-  if(document.activeElement!==$("dname"))$("dname").value=st.name||"";
-  on("[data-sil]","sil",st.prof?1:0);
-  $("profBox").style.display=st.prof?"block":"none";
-  if(st.prof){$("sl_pn").value=st.prof.length;$("v_pn").textContent=st.prof.length}
-  const pr=$("sl_P").closest(".row"); if(pr)pr.style.display=st.prof?"none":"";
-  drawEditor();
-  const integ2=st.btop==="integrated"; $("engWrap").style.display=(st.btop==="printed"||integ2)?"none":"flex";
-  ["bshapeChips","bsizeChips","bcolChips"].forEach(id=>$(id).style.display=integ2?"none":"flex");
-  document.querySelectorAll("[data-shape]").forEach(e=>e.classList.toggle("on",e.dataset.shape===st.shape));
-  SL.forEach(([k,,,,,u])=>{$("sl_"+k).value=st[k];$("v_"+k).textContent=st[k]+u});
-}
-// ----- profile editor -----
-const pc=$("prof"), pctx=pc.getContext("2d"); let drag=-1, trace=null;
-const PAD={l:30,r:14,t:12,b:16};
-function pdims(){const r=pc.getBoundingClientRect();return {w:r.width,h:r.height}}
-function p2xy(p,d){return [PAD.l+(d.w-PAD.l-PAD.r)*p[1], d.h-PAD.b-(d.h-PAD.t-PAD.b)*p[0]]}
-function xy2p(x,y,d){return [Math.min(1,Math.max(0,(d.h-PAD.b-y)/(d.h-PAD.t-PAD.b))), Math.min(1,Math.max(.15,(x-PAD.l)/(d.w-PAD.l-PAD.r)))]}
-function drawEditor(){
-  if(!st.prof)return;
-  const dpr=Math.min(devicePixelRatio||1,2), d=pdims(); if(!d.w)return;
-  pc.width=d.w*dpr; pc.height=d.h*dpr; pctx.setTransform(dpr,0,0,dpr,0,0); pctx.clearRect(0,0,d.w,d.h);
-  const g=pctx;
-  g.fillStyle="#3a3f44"; for(let x=PAD.l;x<d.w-PAD.r;x+=14)for(let y=PAD.t;y<d.h-PAD.b;y+=14)g.fillRect(x,y,1.5,1.5);
-  const f=pchip(st.prof), pts=[]; for(let i=0;i<=60;i++){const t=i/60;pts.push(p2xy([t,f(t)],d))}
-  g.beginPath(); g.moveTo(PAD.l,d.h-PAD.b); pts.forEach(q=>g.lineTo(q[0],q[1])); g.lineTo(PAD.l,PAD.t); g.closePath(); g.fillStyle="rgba(255,179,71,.13)"; g.fill();
-  g.strokeStyle="#6a6f74"; g.lineWidth=1; g.beginPath(); g.moveTo(PAD.l,PAD.t); g.lineTo(PAD.l,d.h-PAD.b); g.lineTo(d.w-PAD.r,d.h-PAD.b); g.stroke();
-  g.strokeStyle="#ffb347"; g.lineWidth=3; g.lineJoin="round"; g.beginPath(); pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.stroke();
-  g.fillStyle="#9a9a94"; g.font="11px system-ui,sans-serif"; g.fillText("TOP",PAD.l+6,PAD.t+11); g.fillText("BASE",PAD.l+6,d.h-PAD.b-6);
-  if(trace&&trace.length>1){g.strokeStyle="rgba(255,255,255,.9)";g.lineWidth=3;g.lineCap="round";g.beginPath();trace.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}
-  st.prof.forEach((p,i)=>{const q=p2xy(p,d); g.fillStyle=i===drag?"#fff":"#ffb347"; g.fillRect(q[0]-6,q[1]-6,12,12); g.strokeStyle="#1a1208";g.lineWidth=1.5;g.strokeRect(q[0]-6,q[1]-6,12,12)});
-}
-function ptr(e){const r=pc.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-// Turn a finger trace into profile points: bin by height, fill gaps, smooth, then keep the fewest points that follow the line (max 9).
-function fitTrace(pts,d){
-  const q=pts.map(p=>xy2p(p[0],p[1],d)), B=40;
-  let tmin=1,tmax=0; q.forEach(p=>{tmin=Math.min(tmin,p[0]);tmax=Math.max(tmax,p[0])});
-  if(tmax-tmin<.3) return null;
-  const sum=new Float64Array(B+1), cnt=new Float64Array(B+1);
-  for(let i=0;i<q.length-1;i++){ const a=q[i],b=q[i+1], n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*80));
-    for(let k=0;k<=n;k++){const u=k/n,t=a[0]+(b[0]-a[0])*u,m=a[1]+(b[1]-a[1])*u,bi=Math.round(t*B); sum[bi]+=m;cnt[bi]++} }
-  const v=new Array(B+1).fill(null); for(let i=0;i<=B;i++) if(cnt[i]>0)v[i]=sum[i]/cnt[i];
-  const idx=v.map((x,i)=>x!==null?i:-1).filter(i=>i>=0), first=idx[0], last=idx[idx.length-1];
-  for(let i=0;i<=B;i++){ if(v[i]!==null)continue;
-    if(i<first)v[i]=v[first]; else if(i>last)v[i]=v[last]; else { let lo=i-1; while(v[lo]===null)lo--; let hi=i+1; while(v[hi]===null)hi++; v[i]=v[lo]+(v[hi]-v[lo])*(i-lo)/(hi-lo) } }
-  for(let pass=0;pass<2;pass++){ const c=v.slice(); for(let i=1;i<B;i++)v[i]=(c[i-1]+2*c[i]+c[i+1])/4 }
-  const P=v.map((m,i)=>[i/B,Math.min(1,Math.max(.15,m))]);
-  const rdp=(lo,hi,tol,keep)=>{ let md=0,mi=-1; const a=P[lo],b=P[hi];
-    for(let i=lo+1;i<hi;i++){ const f=(P[i][0]-a[0])/(b[0]-a[0]), e=Math.abs(P[i][1]-(a[1]+(b[1]-a[1])*f)); if(e>md){md=e;mi=i} }
-    if(md>tol&&mi>=0){keep.add(mi);rdp(lo,mi,tol,keep);rdp(mi,hi,tol,keep)} };
-  let keep, tol=.008; for(;;){ keep=new Set([0,B]); rdp(0,B,tol,keep); if(keep.size<=9||tol>.5)break; tol*=1.25 }
-  let ids=[...keep].sort((x,y)=>x-y);
-  if(ids.length<3) ids=[0,Math.round(B/2),B];
-  const out=[]; ids.forEach((i,k)=>{ if(k>0&&k<ids.length-1&&P[i][0]-out[out.length-1][0]<.05)return; out.push([Math.round(P[i][0]*100)/100,Math.round(P[i][1]*100)/100]) });
-  return out.length>=3?out:resample([[0,P[0][1]],[.5,P[Math.round(B/2)][1]],[1,P[B][1]]],3);
-}
-pc.addEventListener("pointerdown",e=>{ if(!st.prof)return; const d=pdims(),[x,y]=ptr(e); let best=-1,bd=26;
-  st.prof.forEach((p,i)=>{const q=p2xy(p,d),dist=Math.hypot(q[0]-x,q[1]-y); if(dist<bd){bd=dist;best=i}});
-  pc.setPointerCapture(e.pointerId); e.preventDefault();
-  if(best>=0){drag=best} else { trace=[[x,y]] } });
-pc.addEventListener("pointermove",e=>{ if(!st.prof)return; const d=pdims(),[x,y]=ptr(e);
-  if(trace){ const l=trace[trace.length-1]; if(Math.hypot(x-l[0],y-l[1])>2){trace.push([x,y]);drawEditor()} return }
-  if(drag<0)return; const n=st.prof.length, np=xy2p(x,y,d);
-  let t=st.prof[drag][0]; if(drag>0&&drag<n-1){ t=Math.min(st.prof[drag+1][0]-.04,Math.max(st.prof[drag-1][0]+.04,np[0])) }
-  st.prof[drag]=[Math.round(t*100)/100,Math.round(np[1]*100)/100]; update(true); });
-const endDrag=()=>{
-  if(trace){ const tr=trace; trace=null; const fit=tr.length>3?fitTrace(tr,pdims()):null;
-    if(fit){st.prof=fit;update();say("Profile traced: "+fit.length+" points. Drag any point to fine-tune.")} else {drawEditor(); if(tr.length>3)say("Trace a longer line from near the base up to the top.")}
-    return }
-  if(drag>=0){drag=-1;drawEditor()} };
-pc.addEventListener("pointerup",endDrag); pc.addEventListener("pointercancel",endDrag);
-addEventListener("resize",drawEditor);
-
-function cleanName(v){return String(v||"").replace(/[^A-Za-z0-9 .'\-]/g,"").slice(0,22).trim()}
-function encode(){ return `MOM-L2:${st.shape}:${st.bshape}:${st.bsize}:${st.btop}:${st.eng}:${st.bcol}:H${st.H}:W${st.W}:S${st.S}:T${st.T}:P${st.P}:B${st.B}:C${st.C}:R${st.R}:D${st.D}:V${st.V}:Q${st.set}`+":K"+(st.kind==="vase"?"v":"l")+(ringOn()?":G"+st.G:"")+(st.name?":N"+st.name.replace(/ /g,"_"):"")+(st.prof?":F"+st.prof.map(p=>Math.round(p[0]*100)+","+Math.round(p[1]*100)).join(";"):""); }
-function decode(s){
-  try{ const p=s.replace(/^#/,"").trim().split(":"); const o=Object.assign({},DEF); let i;
-    if(p[0]==="MOM-L2"){
-      if(!SHAPES[p[1]]||!BSHAPES[p[2]]||!BSIZES[p[3]]||!TOPS[p[4]]||!BCOLS[p[6]])return false;
-      Object.assign(o,{shape:p[1],bshape:p[2],bsize:+p[3],btop:p[4],eng:+p[5]?1:0,bcol:p[6]}); i=7;
-    } else if(p[0]==="MOM-L1"){ if(!SHAPES[p[2]])return false; o.shape=p[2]; i=3; } else return false;
-    o.kind="lamp";
-    for(;i<p.length;i++){ if(p[i]==="Kv"||p[i]==="Kl"){o.kind=p[i]==="Kv"?"vase":"lamp";continue}
-      if(p[i][0]==="N"){o.name=cleanName(p[i].slice(1).replace(/_/g," "));continue}
-      if(p[i][0]==="F"){const q=p[i].slice(1).split(";").map(z=>z.split(",").map(Number)); if(q.length>=2&&q.length<=12&&q.every(a=>a.length===2&&a.every(isFinite)))o.prof=q.map(a=>[a[0]/100,a[1]/100]); continue}
-      const k=p[i][0],v=+p[i].slice(1); if("HWSTPBCRDQVG".includes(k)&&isFinite(v)){ if(k==="Q")o.set=v; else o[k]=v }}
-    st=o; return true;}catch(e){return false}
-}
-let printable=true;
-function update(fromSlider){
-  limitW(); buildBase(); const m=buildShade(); layoutLamps(); syncUI();
-  const sq=Math.max(1,st.S/100);
-  const dep=Math.round(st.W*st.S/100);
-  const integ=st.btop==="integrated"; const tip=(integ||ringOn())?(m.topOff>m.footR*0.8):(m.maxX>inrOf(st.bshape,st.bsize)*0.72);
-  const grams=(m.area*0.42*1.24/1000).toFixed(0);
-  const lean=Math.round(m.maxLean);
-  let cls="ok",txt="Printable ✓";
-  if(lean>CFG.MAX_LEAN){cls="bad";txt="Too steep to print: reduce twist, taper or bend"; printable=false}
-  else if(lean>CFG.WARN_LEAN){cls="warn";txt="Printable, steep in places"; printable=true}
-  else printable=true;
-  if(tip&&printable){cls="warn";txt="Printable, but top leans far off the base: may tip"}
-  if(ringOn()&&printable&&m.ringEdge>inrOf(st.bshape,st.bsize)-6){cls="warn";txt="Printable, but the ring hangs past the base: narrow the shapes"}
-  const ringTxt=ringOn()?`Ring of ${st.G} ${SHAPES[st.shape].label.toLowerCase()} columns around a center light, each ${st.W} mm wide · `:"";
-  $("status").innerHTML=`<b class="${cls}">${txt}</b><br>${ringTxt}${st.set===2?'Matching pair (2 '+(st.kind==="vase"?"vases":"lamps")+', mirror images) · ':''}Each ${st.kind==="vase"?"vase":"lamp"} ≈ ${integ?'foot Ø '+Math.round(m.footR*2)+' mm, widest '+st.W+' mm,':st.bshape==='tri'?Math.round(st.bsize*TRI_R*1.732)+' mm triangle':st.bsize+' × '+st.bsize+' mm'} ${integ?'':'base '}× ${integ?st.H:st.H+BASE_H} mm tall (shade ${st.W} × ${dep}) · max lean ${lean}° · ~${grams} g filament`;
-  $("code").value=encode();
-  $("order").disabled=!printable;
-  try{history.replaceState(null,"","#"+encode())}catch(e){}
-  glow2.intensity=lightsOn?1.6:0; pool2.visible=lightsOn; shadeMat.emissiveIntensity=lightsOn?.5:0; shadeMat.color.set(lightsOn?0xffe2b0:0xf1e7d6); shadeMat.emissive.set(lightsOn?0xff9a2a:0x000000);
-  glow.intensity=lightsOn?1.6:0; pool.visible=lightsOn;
-}
-$("dname").addEventListener("input",e=>{st.name=cleanName(e.target.value);$("code").value=encode();try{history.replaceState(null,"","#"+encode())}catch(_){}});
-function say(t){$("msg").textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$("msg").textContent="",4500)}
-// Surprise me: start from a hand-picked recipe, vary it within safe ranges, and re-roll if it would be hard to print.
-const RECIPES=[
- {n:"Twisted square",shape:"square",H:[150,200],W:[60,80],S:[100,100],T:[60,120],P:[0,10],B:[0,0],C:[0,25],R:[0,0],D:[0,0]},
- {n:"Slim blade",shape:"square",H:[180,220],W:[55,70],S:[50,70],T:[120,200],P:[0,10],B:[0,0],C:[0,20],R:[0,0],D:[0,0]},
- {n:"Soft triangle spiral",shape:"triangle",H:[150,200],W:[65,85],S:[100,100],T:[180,300],P:[0,15],B:[0,0],C:[30,55],R:[0,10],D:[0,5]},
- {n:"Ribbed hex helix",shape:"hexagon",H:[140,190],W:[60,80],S:[100,110],T:[120,240],P:[0,15],B:[0,0],C:[20,40],R:[12,18],D:[4,8]},
- {n:"Petal bloom",shape:"petal",H:[130,180],W:[60,80],S:[100,100],T:[90,180],P:[0,20],B:[0,0],C:[30,60],R:[0,0],D:[0,0]},
- {n:"Star spire",shape:"star",H:[160,210],W:[60,80],S:[100,100],T:[120,240],P:[15,35],B:[0,0],C:[35,60],R:[0,0],D:[0,0]},
- {n:"Barrel twist",shape:"round",prof:"Barrel",H:[140,180],W:[75,95],S:[100,100],T:[200,300],V:[50,65],P:[0,0],B:[0,0],C:[30,30],R:[14,20],D:[3,6]},
- {n:"Hourglass square",shape:"square",prof:"Hourglass",H:[150,190],W:[65,85],S:[100,100],T:[90,150],P:[0,0],B:[0,0],C:[15,30],R:[0,0],D:[0,0]},
- {n:"Ribbed gourd",shape:"round",prof:"Gourd",H:[150,200],W:[70,90],S:[100,100],T:[60,120],P:[0,0],B:[0,0],C:[30,30],R:[16,24],D:[4,8]},
- {n:"Flared triangle",shape:"triangle",prof:"Flare",H:[150,190],W:[75,95],S:[100,100],T:[90,150],P:[0,0],B:[0,0],C:[25,45],R:[0,8],D:[0,4]},
- {n:"Swinging S",shape:"triangle",H:[150,190],W:[65,85],S:[100,100],T:[180,260],V:[45,60],P:[0,10],B:[0,0],C:[30,45],R:[0,0],D:[0,0]},
- {n:"Leaning wave",shape:"hexagon",H:[160,200],W:[60,75],S:[100,100],T:[90,150],P:[0,10],B:[14,24],C:[25,45],R:[8,14],D:[3,6]}
-];
-function surprise(){
-  const rnd=(a,b,step=1)=>{const v=a+Math.random()*(b-a);return Math.round(v/step)*step};
-  const keep=["set","btop","eng","bshape","bsize","bcol","name"];
-  for(let tries=0;tries<14;tries++){
-    const R_=RECIPES[Math.floor(Math.random()*RECIPES.length)], f=1-tries*0.05;
-    const o={shape:R_.shape,V:100};
-    for(const k of "HWSTPBCRD") o[k]=rnd(R_[k][0],R_[k][1],k==="T"?5:1);
-    if(R_.V)o.V=rnd(R_.V[0],R_.V[1]);
-    if(R_.T)o.T=Math.round(o.T*f/5)*5;           // re-rolls ease the twist a little each time
-    if(Math.random()<.5)o.T=-o.T;
-    o.prof=R_.prof?PRESETS[R_.prof].map(p=>[p[0],p[0]===0||p[0]===1?p[1]:Math.min(1,Math.max(.2,Math.round((p[1]+(Math.random()-.5)*.1)*100)/100))]):null;
-    const keepers={}; keep.forEach(k=>keepers[k]=st[k]);
-    const trial=Object.assign({},st,o); const old=st; st=trial; limitW();
-    const m=computeRings(0,false); const ok=m.maxLean<=CFG.WARN_LEAN-4;
-    if(ok||tries===13){ st.name=old.name; update(); return }
-    st=old;
-  }
-}
-$("rand").onclick=surprise;
-$("reset").onclick=()=>{const b={set:st.set,btop:st.btop,eng:st.eng,bshape:st.bshape,bsize:st.bsize,bcol:st.bcol};st=Object.assign({},DEF,b);update()};
-$("lights").onclick=()=>{lightsOn=!lightsOn;$("lights").textContent="💡 Lights: "+(lightsOn?"on":"off");update()};
-$("spin").onclick=()=>{controls.autoRotate=!controls.autoRotate;$("spin").textContent="⟳ Spin: "+(controls.autoRotate?"on":"off")};
-$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(encode());say("Design code copied.")}catch(e){$("code").select();document.execCommand("copy");say("Design code copied.")}};
-function previewCanvas(){
-  renderer.render(scene,camera);
-  const w=canvas.width,h=canvas.height,c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d");
-  g.drawImage(canvas,0,0);
-  const bar=Math.round(h*0.085); g.fillStyle="rgba(10,10,10,.72)"; g.fillRect(0,h-bar,w,bar);
-  g.fillStyle="#f1ece1"; g.textBaseline="middle"; const fs=Math.round(bar*0.38);
-  g.font=`${fs}px Georgia,serif`; g.textAlign="left"; g.fillText(st.name?("Designed by "+st.name):"A one-of-a-kind lamp",bar*0.4,h-bar/2);
-  g.textAlign="right"; g.fillStyle="#ffb347"; g.fillText("MADE OF MOBILE",w-bar*0.4,h-bar/2);
-  return c;
-}
-$("shot").onclick=()=>{const a=document.createElement("a");a.href=previewCanvas().toDataURL("image/png");a.download="my-lamp-design.png";a.click()};
-$("share").onclick=async()=>{
-  const url=location.href, text=(st.name?st.name+"'s":"My")+" one-of-a-kind lamp from Made of Mobile";
-  try{
-    const blob=await new Promise(r=>previewCanvas().toBlob(r,"image/png")); const file=new File([blob],"my-lamp-design.png",{type:"image/png"});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:text,text:text+"\n"+url});return}
-    if(navigator.share){await navigator.share({title:text,text,url});return}
-  }catch(e){ if(e&&e.name==="AbortError")return }
-  try{await navigator.clipboard.writeText(url);say("Link copied. Paste it in a text or email.")}catch(e){say("Copy the design code above to keep your lamp.")}
-};
-$("order").onclick=()=>{
-  // Website: send the design to the custom order form, which emails it to the shop.
-  const code=encode(), link=location.origin+location.pathname+"#"+code;
-  location.href="../custom/?item=vase&kind="+st.kind+"&design="+encodeURIComponent(code)+"&link="+encodeURIComponent(link)+(st.name?"&name="+encodeURIComponent(st.name):"");
-};
-
-function resize(){const s=$("stage");const w=s.clientWidth,h=s.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<1.2?50:38;camera.updateProjectionMatrix()}
-addEventListener("resize",resize);
-function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop)}
-if(/[?&]admin\b/.test(location.search)){$("adminBtns").style.display="flex";
-  $("expShade").onclick=()=>download(stlBlob(shadeTris(st.set===1)),"lamp-shade-"+st.shape+(ringOn()?"-column-print-x"+st.G:"")+(st.set===1?"-mirror":"")+".stl");
-  $("expVase").onclick=()=>download(stlBlob(vaseTris(st.set===1)),"vase-"+st.shape+(st.set===1?"-mirror":"")+".stl");
-  $("expTwin").onclick=()=>st.kind==="vase"?download(stlBlob(vaseTris(st.set!==1)),"vase-"+st.shape+(st.set!==1?"-mirror":"")+".stl"):download(stlBlob(shadeTris(st.set!==1)),"lamp-shade-"+st.shape+(st.set!==1?"-mirror":"")+".stl");
-  $("expBase").onclick=()=>st.btop==="integrated"?say("This lamp has no separate base: the foot is part of the shade file."):download(stlBlob(baseTris()),"lamp-base-"+st.bshape+st.bsize+(st.btop==="printed"?"":"-"+st.btop)+".stl");
-}
-if(/[?&]kiosk\b/.test(location.search)){ // booth laptop: after 2 minutes of nobody touching it, start a fresh random lamp for the next person
-  let idle; const arm=()=>{clearTimeout(idle);idle=setTimeout(()=>{st=Object.assign({},DEF,{btop:st.btop,eng:st.eng,bshape:st.bshape,bsize:st.bsize,bcol:st.bcol});$("rand").click();controls.autoRotate=true},120000)};
-  ["pointerdown","pointermove","keydown","touchstart"].forEach(ev=>addEventListener(ev,arm,{passive:true})); arm();
-}
-makeUI();
-if(location.hash) decode(location.hash);
-if(st.kind==="vase"){st.btop="integrated";lightsOn=false}else{lightsOn=true}
-$("lights").textContent="💡 Lights: "+(lightsOn?"on":"off");
-resize(); update(); loop();
-window.__lamp={get st(){return st},set st(v){st=v},update};
-</script>
 <script src="../assets/store-config.js"></script>
-<script>try{const t=window.STORE&&STORE.startingPrices&&STORE.startingPrices.vases;if(t){const n=document.getElementById("fromNote");n.textContent=t;n.style.display="block"}}catch(e){}</script>
+<script src="../assets/catalog.js"></script>
 </body>
 </html>

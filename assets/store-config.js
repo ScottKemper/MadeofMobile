@@ -174,11 +174,72 @@ window.STORE = {
       { id: "business",     name: "Business & event orders",    price: "Quote",
         text: "Client gifts, team sets, awards and event favors, made in Mobile." },
       // Shown on the custom page with a "Design yours" button that opens its designer.
-      { id: "vase",         name: "Custom vase or lamp",        price: "Lamp pairs $99", designer: "../vases/",
+      { id: "vase",         name: "Custom vase or lamp",        price: "Lamp pairs $99", designer: "../vases/design/",
         text: "Shape your own 3D-printed vase or glowing lamp in our designer, then send it to us." },
-      { id: "kinetic",      name: "Kinetic light art",          price: "Quote", designer: "../kinetic/",
+      { id: "kinetic",      name: "Kinetic light art",          price: "Quote", designer: "../kinetic/design/",
         text: "Two glowing discs that spin into endless patterns or reveal a hidden portrait. Design it, then send it." }
     ]
+  },
+
+  /* ---- Lamps & vases (vases/) and kinetic art (kinetic/) --------------
+     The pieces listed on each shop page. Each line:
+       { id, name, img, note,
+         price: 45 or "From $45" (leave out to show "Price on request"),
+         status: "order" (Made to order) | "available" (In stock) |
+                 "soon" (Coming soon) | "sold" (Sold),
+         buy: "https://square.link/u/XXXX"  (only for in-stock pieces),
+         design: "MOM-L2:..."  (lamps: the designer code, so "Make it yours"
+                                opens it; copy it from the designer's code box)
+         preset: "Flower rings" (kinetic: an example from the designer) }
+     Swap img for a real photo (images/products/<id>.webp) when you have one. */
+  catalog: {
+    lamps: {
+      title: "Lamps & vases",
+      intro: "Glowing lamps and sculpted vases, 3D printed to order in Mobile. Pick one of ours, or make it yours in the designer.",
+      designer: "design/", kind: "vase",
+      items: [
+      { id: "ring-six", name: "Six-column ring lamp", status: "order", img: "images/gallery/lamp-ring.webp",
+        design: "MOM-L2:triangle:round:150:slate:1:black:H180:W34:S100:T120:P0:B0:C25:R12:D6:V100:Q0:Kl:G6",
+        note: "Six triangle columns twist together around a warm center light, on a slate-top base." },
+      { id: "fused-six", name: "Fused six-strand lamp", status: "order", img: "images/gallery/lamp-fused.webp",
+        design: "MOM-L2:triangle:round:150:slate:1:black:H180:W44:S100:T120:P0:B0:C25:R12:D6:V100:Q0:Kl:G6:U1",
+        note: "Six columns merged into one shade that twists like a rope, printed as a single piece." },
+      { id: "hexagon-lamp", name: "Twisted hexagon lamp", status: "order", img: "images/gallery/lamp-hexagon.webp",
+        design: "MOM-L2:hexagon:round:130:birch:1:black:H170:W75:S100:T240:P0:B0:C25:R12:D6:V100:Q0:Kl",
+        note: "A tall hexagon shade with a deep twist, on a birch-top base." },
+      { id: "square-pair", name: "Mirrored square lamp pair", price: 99, status: "order", img: "images/gallery/lamp-pair.webp",
+        design: "MOM-L2:square:round:130:slate:1:black:H180:W60:S100:T200:P0:B0:C25:R12:D6:V100:Q2:Kl",
+        note: "Two twisted square lamps that mirror each other: one turns left, one turns right." },
+      { id: "star-ring", name: "Eight-star ring lamp", status: "order", img: "images/gallery/lamp-star-ring.webp",
+        design: "MOM-L2:star:round:150:slate:1:black:H180:W30:S100:T120:P0:B0:C25:R12:D6:V100:Q0:Kl:G8",
+        note: "Eight star-shaped columns wind around each other, glowing from the center." },
+      { id: "triangle-vase", name: "Twisted triangle vase", status: "order", img: "images/gallery/vase-twist.webp",
+        design: "MOM-L2:triangle:round:130:integrated:1:black:H180:W70:S100:T180:P0:B0:C25:R12:D6:V100:Q0:Kv",
+        note: "A spiraling three-sided vase with an open top and a solid floor." },
+      { id: "petal-vase", name: "Petal vase", status: "order", img: "images/gallery/vase-petal.webp",
+        design: "MOM-L2:petal:round:130:integrated:1:black:H200:W80:S100:T90:P-30:B0:C25:R0:D0:V100:Q0:Kv",
+        note: "A soft petal outline with a gentle twist, wider at the shoulder." }
+      ]
+    },
+    kinetic: {
+      title: "Kinetic light art",
+      intro: "Two thin glowing discs turn against each other into patterns that never repeat. Each piece is made to order with a warm LED backlight.",
+      designer: "design/", kind: "kinetic",
+      items: [
+      { id: "flower-rings", name: "Flower rings", status: "order", img: "images/gallery/kinetic-flower-rings.webp", preset: "Flower rings",
+        note: "Two flower patterns turn against each other into blooming rings." },
+      { id: "honeycomb", name: "Honeycomb", status: "order", img: "images/gallery/kinetic-honeycomb.webp", preset: "Honeycomb",
+        note: "Hexagon grids that ripple into honeycomb waves as they turn." },
+      { id: "spiral-dance", name: "Spiral dance", status: "order", img: "images/gallery/kinetic-spiral-dance.webp", preset: "Spiral dance",
+        note: "Opposite spirals that swirl in and out as the discs spin." },
+      { id: "fan-moire", name: "Fan moiré", status: "order", img: "images/gallery/kinetic-fan-moire.webp", preset: "Fan moiré",
+        note: "Fine spokes that fan into bold sweeping bands." },
+      { id: "ripples", name: "Ripples", status: "order", img: "images/gallery/kinetic-ripples.webp", preset: "Ripples",
+        note: "Off-center rings that roll outward like water." },
+      { id: "stained-glass", name: "Stained glass", status: "order", img: "images/gallery/kinetic-stained-glass.webp", preset: "Stained glass",
+        note: "Red spokes over blue rings: color that shifts as it turns." }
+      ]
+    }
   },
 
   /* ---- Starting prices -----------------------------------------------
@@ -197,7 +258,8 @@ window.STORE = {
   photos: {
     engraving: "",   // e.g. "images/home/coasters-photo.jpg"
     vases:     "",
-    kinetic:   ""
+    kinetic:   "",  // a photo here replaces the looping video
+    claire:    ""
   },
 
   /* Terms & Conditions, returns included, are on terms/index.html.
@@ -223,7 +285,8 @@ window.STORE = {
       { src: "images/designs/santas-gulf-coast-stop-birch.webp", caption: "Santa’s Gulf Coast stop, birch", preview: true }
     ],
     vases: [
-      { src: "images/gallery/lamp-ring.webp", caption: "Ring lamp: six twisted triangle columns around a center light", preview: true },
+      { src: "images/gallery/lamp-ring.webp", caption: "Ring lamp: six triangle columns twisting together around a center light", preview: true },
+      { src: "images/gallery/lamp-fused.webp", caption: "Fused ring lamp: six columns merged into one twisting shade", preview: true },
       { src: "images/gallery/lamp-hexagon.webp", caption: "Twisted hexagon lamp on a birch-top base", preview: true },
       { src: "images/gallery/lamp-pair.webp", caption: "Mirrored pair of square lamps", preview: true },
       { src: "images/gallery/lamp-star-ring.webp", caption: "Ring lamp: eight star columns", preview: true },

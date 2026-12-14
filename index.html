@@ -19,12 +19,13 @@
   .hero h1 { max-width: 760px; }
   .hero .lede { color: var(--muted); max-width: 620px; font-size: 16px; }
 
-  .choices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  @media (max-width: 900px) { .choices { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
+  .choices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1180px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .choices { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; } }
   .choice { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); overflow: hidden; }
   .choice-img { display: block; aspect-ratio: 1; background: #0f1012; overflow: hidden; }
-  .choice-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-  .choice:hover .choice-img img { transform: scale(1.03); }
+  .choice-img img, .choice-img video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+  .choice:hover .choice-img img, .choice:hover .choice-img video { transform: scale(1.03); }
   .choice-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px 22px; flex: 1; }
   .choice h2 { font-size: 22px; }
   .choice p { color: var(--muted); font-size: 15px; }
@@ -55,7 +56,7 @@
     <a href="shop/">Shop</a>
     <a href="claire/">Claire’s</a>
     <a href="custom/">Custom</a>
-    <a href="vases/">Vases</a>
+    <a href="vases/">Lamps</a>
     <a href="kinetic/">Kinetic</a>
     <a href="contact/">Contact</a>
   </nav>
@@ -65,7 +66,7 @@
   <section class="hero"><div class="wrap">
     <span class="eyebrow">Handmade in Mobile, Alabama</span>
     <h1>Engraved, printed and lit by hand, made to order.</h1>
-    <p class="lede">Pick where to start: something engraved in slate or birch, a vase you shape yourself, or a piece of kinetic light art you design on screen.</p>
+    <p class="lede">Pick where to start: something engraved in slate or birch, a glowing lamp or vase, kinetic light art, or Claire’s own hand-finished pieces.</p>
   </div></section>
 
   <div class="wrap">
@@ -90,38 +91,57 @@
         </div>
       </li>
       <li class="choice">
-        <a class="choice-img" href="vases/" tabindex="-1" aria-hidden="true"><img data-photo="vases" src="images/home/vase.webp" alt="" width="600" height="600"></a>
+        <a class="choice-img" href="vases/" tabindex="-1" aria-hidden="true"><img data-photo="vases" src="images/home/lamp.webp" alt="" width="600" height="600"></a>
         <div class="choice-body">
-          <span class="eyebrow">Custom vases</span>
-          <h2>Design your own vase</h2>
-          <p>Twist it, stretch it, squish it, or draw its outline with your finger. Watch it take shape in 3D, then we print it.</p>
+          <span class="eyebrow">Lamps &amp; vases</span>
+          <h2>Glowing lamps &amp; sculpted vases</h2>
+          <p>3D-printed pieces with twisting, flowing shapes. Pick one of ours, or shape your own in the designer and we print it.</p>
           <p class="from" data-from="vases" hidden></p>
           <ul>
-            <li>One of a kind, 3D printed to order</li>
-            <li>Make it a vase, or a glowing lamp</li>
-            <li>Mirrored pairs available</li>
+            <li>Lamps, vases, ring lamps and mirrored pairs</li>
+            <li>Warm LED glow on a slate or birch base</li>
+            <li>Every one printed to order</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-brass" href="vases/">Design your vase</a>
+            <a class="btn btn-brass" href="vases/">Shop lamps &amp; vases</a>
+            <a class="btn btn-line" href="vases/design/">Design your own</a>
             <a class="gal-link" href="gallery/#vases">See the gallery →</a>
           </div>
         </div>
       </li>
       <li class="choice">
-        <a class="choice-img" href="kinetic/" tabindex="-1" aria-hidden="true"><img data-photo="kinetic" src="images/home/kinetic.webp" alt="" width="600" height="600"></a>
+        <a class="choice-img" href="kinetic/" tabindex="-1" aria-hidden="true"><video data-photo="kinetic" src="images/home/kinetic-loop.mp4" poster="images/home/kinetic-loop.webp" autoplay muted loop playsinline preload="metadata" width="440" height="440"></video></a>
         <div class="choice-body">
-          <span class="eyebrow">Custom kinetic art</span>
-          <h2>Design your own kinetic light art</h2>
+          <span class="eyebrow">Kinetic art</span>
+          <h2>Kinetic light art</h2>
           <p>Two thin glowing discs that turn against each other into patterns that never repeat, or line up to reveal a hidden portrait.</p>
           <p class="from" data-from="kinetic" hidden></p>
           <ul>
             <li>Moiré patterns or a hidden photo</li>
             <li>Warm LED backlight, USB-C power</li>
-            <li>Preview the motion before you order</li>
+            <li>Design your own and preview the motion</li>
           </ul>
           <div class="actions">
-            <a class="btn btn-brass" href="kinetic/">Design your piece</a>
+            <a class="btn btn-brass" href="kinetic/">Shop kinetic art</a>
+            <a class="btn btn-line" href="kinetic/design/">Design your own</a>
             <a class="gal-link" href="gallery/#kinetic">See the gallery →</a>
+          </div>
+        </div>
+      </li>
+      <li class="choice">
+        <a class="choice-img" href="claire/" tabindex="-1" aria-hidden="true"><img data-photo="claire" src="images/home/claire.webp" alt="" width="600" height="600"></a>
+        <div class="choice-body">
+          <span class="eyebrow">Claire’s Creations</span>
+          <h2>Designed &amp; finished by Claire</h2>
+          <p>Claire’s own line: hand-lettered slate coasters, lamps, kinetic art and small printed decor, each one finished by hand.</p>
+          <ul>
+            <li>Hand-lettered Christmas sayings on slate</li>
+            <li>Set of 6 coasters for $40</li>
+            <li>Small batches and one-of-a-kind pieces</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-brass" href="claire/">See Claire’s Creations</a>
+            <a class="btn btn-line" href="contact/?topic=claire">Ask Claire</a>
           </div>
         </div>
       </li>
@@ -166,10 +186,15 @@
   var S = window.STORE || {};
   document.getElementById("brand").textContent = S.brand || "Made of Mobile";
   var from = S.startingPrices || {}, photos = S.photos || {};
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
   document.querySelectorAll("[data-from]").forEach(function (el) { var t = from[el.dataset.from]; if (t) { el.textContent = t; el.hidden = false; } });
   document.querySelectorAll("[data-photo]").forEach(function (img) {
     var src = String(photos[img.dataset.photo] || "").trim(); if (!src) return;
-    var test = new Image(); test.onload = function () { img.src = src; }; test.src = src;   // keep the render if the photo is missing
+    var test = new Image();
+    test.onload = function () {                                     // keep the render if the photo is missing
+      if (img.tagName === "VIDEO") { var n = new Image(); n.src = src; n.alt = ""; img.replaceWith(n); } else img.src = src;
+    };
+    test.src = src;
   });
 })();
 </script>

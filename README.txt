@@ -1,13 +1,14 @@
 MADE OF MOBILE - website (static site on Render)
 
 PAGES
-  /          Home: three choices (custom engraving, custom vases, kinetic art)
+  /          Home: four choices (engraving, lamps & vases, kinetic art, Claire's Creations)
   /shop/     City and Christmas collections in birch and slate, with Square checkout
   /custom/   Custom orders: request form, photo previews; designers send their design here
-  /vases/    Vase & lamp designer, including ring lamps (columns around a center light).
-             Add ?admin to the address for the STL export buttons.
-  /kinetic/  Kinetic light art designer (from the "Moiré Light Studio" artifact).
-             Add ?admin to the address for the STL print files.
+  /vases/    Lamps & vases shop: the pieces listed in store-config.js > catalog.lamps,
+             each with "Order this" and "Make it yours", plus a custom section.
+  /vases/design/    The lamp & vase designer (ring lamps too). ?admin = STL export.
+  /kinetic/  Kinetic art shop: store-config.js > catalog.kinetic, plus a custom section.
+  /kinetic/design/  The kinetic art designer. ?admin = print files.
   /claire/   Claire's Creations: her coasters (from the Christmas collection),
              lamps, kinetic art and 3D prints. Add pieces in store-config.js
              under claire; photos go in images/claire/<id>.webp.

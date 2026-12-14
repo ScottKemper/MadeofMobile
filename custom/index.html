@@ -93,7 +93,7 @@
     <a href="../shop/">Shop</a>
     <a href="../claire/">Claire’s</a>
     <a href="./" aria-current="page">Custom</a>
-    <a href="../vases/">Vases</a>
+    <a href="../vases/">Lamps</a>
     <a href="../kinetic/">Kinetic</a>
     <a href="../contact/">Contact</a>
   </nav>
@@ -288,7 +288,8 @@ $("type").innerHTML = C.options.map((o) => `<option value="${o.name}">${o.name}<
     $("details").value = lines.join("\n");
     $("fromDesigner").hidden = false;
     const what = item === "vase" ? (q.get("kind") === "lamp" ? "lamp" : "vase") : o.name.toLowerCase();
-    $("fromDesigner").innerHTML = `<strong>Your ${what} design is attached below.</strong> Add your name and email and send it; we’ll reply with a price and timing.` +
+    const head = q.get("from") === "shop" && q.get("name") ? `${q.get("name")} is attached below.` : `Your ${what} design is attached below.`;
+    $("fromDesigner").innerHTML = `<strong>${head.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]))}</strong> Add your name and email and send it; we’ll reply with a price and timing.` +
       (q.get("portrait") ? ` For a hidden portrait, please add the photo you used.` : "");
     setTimeout(() => document.getElementById("order").scrollIntoView({ block: "start" }), 50);
   } }
